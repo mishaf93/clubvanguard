@@ -53,6 +53,12 @@ export const mastermindFaqs: FaqItem[] = [
     ],
   },
   {
+    question: 'Waar vind ik een sparringpartner als ondernemer?',
+    answer: [
+      'Bij mensen die hetzelfde vak doen en net iets verder zijn, of net iets achter je lopen. Bij Club Vanguard spar je met e-commerce-, retail- en AI-ondernemers: dagelijks in de groepsapp en twaalf keer per jaar aan tafel op een club event.',
+    ],
+  },
+  {
     question: 'Hoe oud zijn de leden van Club Vanguard?',
     answer: [
       'De meeste leden zijn tussen de 20 en 38 jaar. We staan open voor ondernemers van 18 tot 45, zolang je in onze wereld zit: e-commerce, retail, AI of software.',
@@ -319,6 +325,67 @@ export const marketplaceFaqs: FaqItem[] = [
     question: 'Voor wie is Club Vanguard?',
     answer: [
       'Voor merkeigenaren in e-commerce en retail, als richtlijn rond of boven de miljoen omzet, en voor oprichters van agencies en bouwers van AI-tools die voor zulke merken werken. De meeste leden zijn tussen de 20 en 38 jaar.',
+    ],
+  },
+];
+
+export const webshopExitFaqs: FaqItem[] = [
+  {
+    question: 'Wat is mijn webshop waard?',
+    answer: [
+      'Dat hangt vooral af van je winst en hoe stabiel die is over meerdere jaren. Kopers kijken daarnaast naar hoe afhankelijk je bent van één kanaal of marketplace, of je een eigen merk hebt, hoeveel klanten terugkomen en hoeveel het bedrijf op jou als eigenaar draait.',
+      'Adviseurs rekenen meestal met een veelvoud van de winst. Hoe lager het risico voor de koper, hoe hoger dat veelvoud.',
+    ],
+  },
+  {
+    question: 'Waar vind ik een webshop te koop?',
+    answer: [
+      'Via overnameplatforms, bedrijfsmakelaars en overnameadviseurs, of rechtstreeks in je eigen netwerk. Veel overnames van kleinere webshops komen tot stand doordat koper en verkoper elkaar al kennen.',
+    ],
+  },
+  {
+    question: 'Wat is een earn-out?',
+    answer: [
+      'Een afspraak waarbij je een deel van de koopprijs later krijgt, afhankelijk van hoe het bedrijf na de overname presteert. Het overbrugt het verschil tussen wat de verkoper vraagt en wat de koper durft te betalen.',
+    ],
+  },
+  {
+    question: 'Wat is due diligence bij een webshop?',
+    answer: [
+      'Het onderzoek dat de koper doet voordat hij tekent: de cijfers, de contracten met leveranciers, de voorraad, de accounts op marketplaces, de merkrechten en eventuele claims. Hoe beter je dat als verkoper vooraf op orde hebt, hoe sneller het gaat.',
+    ],
+  },
+  {
+    question: 'Kan ik bij Club Vanguard sparren over de verkoop of overname van een webshop?',
+    answer: [
+      'Ja. Je bespreekt het in een besloten kring van e-commerce-ondernemers die je kent, en via ons netwerk vind je vaak de juiste adviseur. Lid worden begint met een aanvraag en een gesprek van een halfuur.',
+    ],
+  },
+];
+
+export const jongFaqs: FaqItem[] = [
+  {
+    question: 'Is er een netwerk voor jonge ondernemers in Nederland?',
+    answer: [
+      'Club Vanguard is een besloten club voor jonge ondernemers in e-commerce, retail, AI en software. De meeste leden zijn tussen de 20 en 38 jaar. Ze helpen elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event.',
+    ],
+  },
+  {
+    question: 'Hoe oud zijn de leden van Club Vanguard?',
+    answer: [
+      'De meeste leden zijn tussen de 20 en 38 jaar. We staan open voor ondernemers van 18 tot 45 jaar.',
+    ],
+  },
+  {
+    question: 'Kan ik lid worden als ik net begonnen ben?',
+    answer: [
+      'Als merkeigenaar zit je als richtlijn rond of boven de miljoen omzet. Ben je net begonnen, dan is het nog te vroeg, en dat zeggen we liever meteen. Als dienstverlener of AI-bouwer kijken we naar de merken waarvoor je werkt en wat je de groep komt brengen.',
+    ],
+  },
+  {
+    question: 'Wat is het verschil tussen Club Vanguard en Jong Management?',
+    answer: [
+      'Jong Management is een landelijke vereniging voor ondernemers en beslissers tot 42 jaar, verdeeld over regionale kringen met alle sectoren door elkaar. Club Vanguard is landelijk en zit in één wereld: e-commerce, retail, AI en software.',
     ],
   },
 ];

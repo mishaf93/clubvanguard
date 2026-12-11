@@ -15,6 +15,8 @@ const PAGES: Array<[path: string, priority: string]> = [
   ['/nederlandse-ondernemers-spanje/', '0.6'],
   ['/e-commerce-events-2027/', '0.7'],
   ['/marketplaces-nederland/', '0.7'],
+  ['/webshop-verkopen-of-overnemen/', '0.6'],
+  ['/jonge-ondernemers/', '0.6'],
   ['/aanvragen/', '0.7'],
   ['/join/', '0.5'],
   // ['/events/the-next-chapter/', '0.8'], // tijdelijk offline

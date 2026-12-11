@@ -1,0 +1,109 @@
+---
+/**
+ * Vindbaarheidspagina (wave 4): "jonge ondernemers", "netwerk jonge ondernemers", "jonge ondernemers nederland",
+ * "young entrepreneurs". Feiten van Misha: leden meestal 20–38, open voor 18–45; ecom, retail, AI en software;
+ * iedereen kent elkaar en helpt. Jong Management neutraal als voorbeeld, verder geen clubs bij naam.
+ */
+import Base from '../layouts/Base.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import Faq from '../components/Faq.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { jongFaqs } from '../data/faq-seo';
+import { faqSchema } from '../data/schema';
+---
+<Base
+  title="Netwerk voor jonge ondernemers in e-commerce, retail en AI | Club Vanguard"
+  description="Club Vanguard is de besloten club voor jonge ondernemers in e-commerce, retail, AI en software. De meeste leden zijn tussen de 20 en 38 jaar. Dagelijks in de groepsapp, twaalf keer per jaar op een club event."
+  image="/images/jong-salentein-borrel.jpg"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(jongFaqs))} />
+  </Fragment>
+
+  <section class="section seo-hero">
+    <div class="container container--narrow">
+      <p class="eyebrow">Jonge ondernemers</p>
+      <h1 class="seo-hero__title">De club voor <em>jonge ondernemers.</em></h1>
+      <p class="lead seo-hero__lead">
+        De meeste leden van Club Vanguard zijn tussen de 20 en 38 jaar. Ze bouwen een merk in e‑commerce of retail,
+        of tools in AI en software. Leden helpen elkaar dagelijks in de groepsapp, en twaalf keer per jaar zien we
+        elkaar op een club event.
+      </p>
+      <a href="/aanvragen/" class="btn btn--solid">Start je aanvraag</a>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container split">
+      <div class="split__content">
+        <h2 class="section-title">Mensen in dezelfde fase.</h2>
+        <p class="seo-text">
+          Als je jong onderneemt, zijn er in je eigen omgeving vaak weinig mensen die snappen waar je mee bezig bent.
+          Aan tafel bij Vanguard zit je met mensen die ook vroeg zijn begonnen en dezelfde keuzes maken. Iedereen
+          kent elkaar, en iedereen helpt elkaar graag.
+        </p>
+        <p class="seo-text">
+          Je deelt wat werkt en wat niet, en je deelt je netwerk. Een goede leverancier, een developer of iemand
+          die je advertenties kan overnemen: vaak kent een ander lid de juiste persoon.
+        </p>
+      </div>
+      <img src="/images/jong-salentein-borrel.jpg" alt="Leden van Club Vanguard in gesprek tijdens de borrel op Landgoed Salentein" class="site-photo split__photo" width="600" height="450" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <img src="/images/event-vught-42.jpg" alt="Leden van Club Vanguard aan tafel tijdens het club event op Kasteel Maurick" class="site-photo split__photo" width="600" height="450" loading="lazy" />
+      <div class="split__content">
+        <h2 class="section-title">Voor wie het is.</h2>
+        <p class="seo-text seo-text--dim">
+          We staan open voor ondernemers van 18 tot 45 jaar in e‑commerce, retail, AI en software. Als merkeigenaar
+          zit je als richtlijn rond of boven de miljoen omzet. Ben je net begonnen, dan is het nog te vroeg, en dat
+          zeggen we liever meteen.
+        </p>
+        <p class="seo-text seo-text--dim">
+          Zoek je een netwerk met alle sectoren door elkaar in je eigen regio, kijk dan ook naar <a href="/welke-ondernemersclub-past-bij-jou/">de andere soorten ondernemersclubs</a>, zoals Jong Management.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container container--narrow">
+      <h2 class="section-title">Lid worden begint met een gesprek.</h2>
+      <p class="seo-text">
+        Je stuurt een aanvraag in, daarna bellen we een halfuur over wat je bouwt en wat je zoekt.
+      </p>
+      <RelatedPages />
+    </div>
+  </section>
+
+  <Faq items={jongFaqs} eyebrow="Veelgestelde vragen" title="Over jonge ondernemers en Vanguard" />
+  <ClosingCta />
+</Base>
+
+<style>
+  .seo-hero { background: var(--navy-deep); }
+  .seo-hero__title { font-size: var(--text-display); line-height: 1.08; max-width: 18ch; }
+  .seo-hero__title em { font-style: italic; color: var(--brass-soft); }
+  .seo-hero__lead { margin: 1.6rem 0 2.2rem; max-width: 60ch; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .split--reverse .split__content { order: 1; }
+  .split__photo { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line-ivory); object-fit: cover; aspect-ratio: 4 / 3; }
+  .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
+  .seo-text--dim { color: var(--ivory-dim); }
+  .seo-text--small { font-size: var(--text-sm); }
+  .seo-text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: var(--text-sm); color: var(--ink); max-width: 58ch; }
+  .list li { padding-left: 1.1rem; position: relative; line-height: 1.55; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.45rem; height: 1px; background: var(--brass); }
+  .steps { margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 0.75rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.2rem 1.4rem; border: 1px solid var(--line-navy); border-radius: 6px; }
+  .steps li::before { content: counter(step); font-family: var(--font-display); font-size: var(--text-lg); color: var(--brass-soft); }
+  .steps h3 { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ivory); }
+  .steps p { margin-top: 0.35rem; color: var(--ivory-dim); font-size: var(--text-sm); line-height: 1.6; max-width: 58ch; }
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; }
+    .split--reverse .split__content { order: 0; }
+  }
+</style>
