@@ -18,6 +18,8 @@ export interface AgendaItem {
   signupUrl?: string;
   /** Interne eventpagina, bv. /events/the-shift/ */
   detailUrl?: string;
+  /** Code van de publieke deellink in de app; de agenda toont dan live de vrije plekken. */
+  appEventCode?: string;
   /** Foto van de locatie, bestandsnaam in /public/images/. */
   image?: string;
 }
@@ -65,6 +67,7 @@ export const agenda: AgendaItem[] = [
     // Pagina tijdelijk offline (11 dec). Terugzetten: regel hieronder aanzetten en
     // src/pages/events/_the-next-chapter.astro hernoemen zonder underscore.
     // detailUrl: '/events/the-next-chapter/',
+    appEventCode: '5RRA5T89',
     image: 'kasteel-woerden.jpg',
   },
   {

@@ -13,6 +13,10 @@ const FULL = false;
 const CLOSED = PAST || FULL;
 // Zet op false zodra de 10 early bird tickets weg zijn.
 const EARLY_BIRD = true;
+// Code van de publieke deellink in de app (app.clubvanguard.com/e/<code>/).
+// Hiermee haalt de pagina live op hoeveel plekken er nog zijn.
+const APP_EVENT_CODE = '5RRA5T89';
+const live = CLOSED ? {} : { 'data-live-event': APP_EVENT_CODE };
 
 const ctaUrl = CLOSED ? '#aanmelden' : JAN_EVENT_SIGNUP_URL;
 const ctaLabel = CLOSED ? 'Zet je op de lijst voor de volgende' : 'Claim je ticket';
@@ -121,11 +125,12 @@ const venuePhotos = [
         {FULL && !PAST ? ' Alle 50 plekken zijn bezet.' : ''}
       </p>
       <div class="ev-hero__actions">
-        <a href={ctaUrl} class="btn btn--solid" {...ctaTarget}>{ctaLabel}</a>
+        <a href={ctaUrl} class="btn btn--solid" {...ctaTarget} {...live} data-live-full="Uitverkocht · zet je op de wachtlijst">{ctaLabel}</a>
         <a href="#programma" class="btn btn--ghost">{PAST ? 'Bekijk hoe het was' : 'Bekijk het programma'}</a>
       </div>
       {!CLOSED && (
         <p class="ev-hero__note">
+          <span {...live} data-live-some="Nog {n} van de 50 plekken vrij." data-live-full="Alle 50 plekken zijn bezet." hidden></span>
           De vorige editie was volledig uitverkocht. Wees er dit keer op tijd bij.
         </p>
       )}
@@ -270,7 +275,7 @@ const venuePhotos = [
   {!CLOSED && (
   <section class="ev-limit" id="tickets">
     <div class="container ev-limit__inner">
-      <p class="eyebrow">Tickets</p>
+      <p class="eyebrow">Tickets<span {...live} data-live-some=" · nog {n} {plekken} vrij" data-live-full=" · uitverkocht" hidden></span></p>
       <h2 class="ev-limit__title">Vijftig plekken. De vorige keer waren ze allemaal weg.</h2>
       <p class="ev-limit__text">
         De vorige editie was volledig uitverkocht, dus wacht niet tot januari.
@@ -290,7 +295,7 @@ const venuePhotos = [
           <p class="ev-tickets__text">Voor de overige plekken. Voor leden is het event inbegrepen.</p>
         </article>
       </div>
-      <a href={ctaUrl} class="btn btn--solid" target="_blank" rel="noopener">Claim je ticket</a>
+      <a href={ctaUrl} class="btn btn--solid" target="_blank" rel="noopener" {...live} data-live-full="Uitverkocht · zet je op de wachtlijst">Claim je ticket</a>
       <p class="ev-tickets__note">
         Aanmelden gaat via ons intakeformulier. Blijf je eten? Geef dat dan
         meteen door, het diner heeft maximaal 30 plekken.
@@ -411,14 +416,18 @@ const venuePhotos = [
         )}
       </h2>
       <p class="ev-closing__meta">
-        Kasteel Woerden · {PAST ? 'Afgelopen' : FULL ? 'Uitverkocht' : '50 plekken'}
+        Kasteel Woerden · {PAST ? 'Afgelopen' : FULL ? 'Uitverkocht' : (
+          <span {...live} data-live-some="nog {n} van de 50 plekken" data-live-full="uitverkocht">50 plekken</span>
+        )}
       </p>
-      <a href={ctaUrl} class="btn btn--solid" {...ctaTarget}>{ctaLabel}</a>
+      <a href={ctaUrl} class="btn btn--solid" {...ctaTarget} {...live} data-live-full="Uitverkocht · zet je op de wachtlijst">{ctaLabel}</a>
     </div>
   </section>
 </Landing>
 
 <script>
+  import '../../scripts/live-spots.ts';
+
   const clock = document.querySelector('[data-countdown]');
   if (clock instanceof HTMLElement) {
     const target = new Date(clock.dataset.countdown ?? '').getTime();

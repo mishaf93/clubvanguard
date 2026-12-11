@@ -72,6 +72,15 @@ const {
                         : `Nog ${item.spotsLeft} ${item.spotsLeft === 1 ? 'plek' : 'plekken'} vrij`}
                   </p>
                 )}
+                {!hasSpots && item.detailUrl && item.appEventCode && (
+                  <p
+                    class="agenda__spots"
+                    data-live-event={item.appEventCode}
+                    data-live-some="Nog {n} {plekken} vrij"
+                    data-live-full="Vol"
+                    hidden
+                  ></p>
+                )}
                 {item.detailUrl ? (
                   <a href={item.detailUrl} class="btn btn--ghost agenda__btn">Bekijk event</a>
                 ) : item.signupUrl && item.spotsLeft !== 0 ? (
@@ -236,3 +245,7 @@ const {
     }
   }
 </style>
+
+<script>
+  import '../scripts/live-spots.ts';
+</script>
