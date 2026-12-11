@@ -50,7 +50,7 @@ export const agenda: AgendaItem[] = [
     title: 'Christmas Dinner',
     date: '2026-12-18',
     time: '18:30',
-    location: 'Foodclub Milo',
+    location: 'Foodclub Milo, Veldhoven',
     image: 'foodclub-milo.jpg',
     spotsLeft: 0,
     signupUrl: DINNER_SIGNUP_URL,
@@ -64,6 +64,16 @@ export const agenda: AgendaItem[] = [
     location: 'Kasteel Woerden',
     detailUrl: '/events/the-next-chapter-23-januari/',
     image: 'kasteel-woerden.jpg',
+  },
+  {
+    slug: 'coworking-dinner-2027-02',
+    type: 'Dinner',
+    title: 'Co-working + Dinner',
+    date: '2027-02-26',
+    time: '13:00',
+    location: 'Utrecht · co-working tot 17:00, daarna diner',
+    spotsLeft: 12,
+    signupUrl: DINNER_SIGNUP_URL,
   },
 ];
 
