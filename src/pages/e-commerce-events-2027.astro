@@ -1,0 +1,162 @@
+---
+/**
+ * Vindbaarheidspagina (wave 2): "e-commerce events 2027", "ecommerce events", "webwinkel vakdagen 2027",
+ * "emerce eday 2027", "shopping tomorrow 2027". Overzicht van vakevents met onze eigen agenda erbij.
+ * Data staan in src/data/vakevents-2027.ts (alleen wat op de site van de organisator stond). Geen prijzen.
+ */
+import Base from '../layouts/Base.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import Faq from '../components/Faq.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { eventsFaqs } from '../data/faq-seo';
+import { faqSchema } from '../data/schema';
+import { agenda } from '../data/agenda';
+import { vakevents, nogNietBekend, formatRange, CHECKED } from '../data/vakevents-2027';
+
+const LAND = { NL: 'Nederland', BE: 'België', DE: 'Duitsland', ES: 'Spanje', GB: 'Verenigd Koninkrijk' };
+const nl = vakevents.filter((e) => e.country === 'NL');
+const europa = vakevents.filter((e) => e.country !== 'NL');
+const eigen = agenda.filter((a) => a.date.startsWith('2027')).sort((a, b) => a.date.localeCompare(b.date));
+
+const eventsLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'E-commerce events 2027',
+  itemListElement: vakevents.map((e, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'BusinessEvent',
+      name: `${e.name} 2027`,
+      startDate: e.start,
+      endDate: e.end ?? e.start,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: e.venue ?? e.city, address: { '@type': 'PostalAddress', addressLocality: e.city, addressCountry: e.country } },
+      organizer: { '@type': 'Organization', name: e.organizer },
+      url: e.url,
+    },
+  })),
+};
+---
+<Base
+  title="E-commerce events 2027: alle vakevents op een rij | Club Vanguard"
+  description="De e-commerce events van 2027 in Nederland en Europa op datum: Webwinkel Vakdagen (7 en 8 april), Emerce E-commerce Live!, Shopping Today, Emerce EDAY, Shoptalk Europe, K5 en DMEXCO, plus de club events van Club Vanguard."
+  image="/images/kasteel-woerden.jpg"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(eventsLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(eventsFaqs))} />
+  </Fragment>
+
+  <section class="section seo-hero">
+    <div class="container container--narrow">
+      <p class="eyebrow">Agenda 2027</p>
+      <h1 class="seo-hero__title">E‑commerce events <em>in 2027.</em></h1>
+      <p class="lead seo-hero__lead">
+        Alle vakevents voor e‑commerce-ondernemers in Nederland en Europa op datum, van de Webwinkel Vakdagen in
+        april tot Emerce EDAY in november. We houden deze lijst bij voor onze leden en zetten onze eigen club
+        events erbij.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container container--narrow">
+      <h2 class="section-title">E‑commerce events in Nederland.</h2>
+      <div class="events">
+        {nl.map((e) => (
+          <article class="event">
+            <p class="event__date">{formatRange(e.start, e.end)}</p>
+            <h3 class="event__name">{e.name} 2027</h3>
+            <p class="event__meta">{e.venue ? `${e.venue}, ${e.city}` : e.city} · {e.organizer}</p>
+            <p class="event__what">{e.what}</p>
+            <a class="event__link" href={e.url} target="_blank" rel="noopener">Naar de site van {e.organizer} →</a>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="sub-title">Datum voor 2027 nog niet bekend</h3>
+      <div class="events">
+        {nogNietBekend.map((e) => (
+          <article class="event">
+            <h3 class="event__name">{e.name}</h3>
+            <p class="event__meta">{e.organizer}</p>
+            <p class="event__what">{e.what}</p>
+            <a class="event__link" href={e.url} target="_blank" rel="noopener">Naar de site van {e.organizer} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2 class="section-title">De events van Club Vanguard.</h2>
+      <p class="seo-text seo-text--dim">
+        Naast de vakevents hebben we onze eigen agenda. We spreken elkaar dagelijks in de groepsapp en zien
+        elkaar twaalf keer per jaar op een club event, een dinner of een activiteit. Eén keer per jaar reizen we
+        samen naar het buitenland. Dit staat er voor 2027 al vast.
+      </p>
+      <div class="events events--navy">
+        {eigen.map((a) => (
+          <article class="event event--ons">
+            <p class="event__date">{formatRange(a.date)}</p>
+            <h3 class="event__name">{a.title}</h3>
+            <p class="event__meta">{a.location}</p>
+          </article>
+        ))}
+      </div>
+      <p class="seo-text seo-text--dim">
+        De actuele agenda met vrije plekken staat op <a href="/join/">de agendapagina</a>. Meekijken kan één keer
+        als gast op een club event.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container container--narrow">
+      <h2 class="section-title">E‑commerce events in Europa.</h2>
+      <div class="events">
+        {europa.map((e) => (
+          <article class="event">
+            <p class="event__date">{formatRange(e.start, e.end)}</p>
+            <h3 class="event__name">{e.name} 2027</h3>
+            <p class="event__meta">{[e.venue, e.city === LAND[e.country] ? null : e.city, LAND[e.country]].filter(Boolean).join(' · ')}</p>
+            <p class="event__what">{e.what}</p>
+            <a class="event__link" href={e.url} target="_blank" rel="noopener">Naar de site van {e.organizer} →</a>
+          </article>
+        ))}
+      </div>
+      <p class="seo-text seo-text--small">
+        Alle data komen van de sites van de organisatoren en zijn voor het laatst gecontroleerd op {CHECKED}.
+        Kijk voor tickets en wijzigingen altijd op de site van het event zelf.
+      </p>
+      <RelatedPages />
+    </div>
+  </section>
+
+  <Faq items={eventsFaqs} eyebrow="Veelgestelde vragen" title="Over e‑commerce events in 2027" />
+  <ClosingCta />
+</Base>
+
+<style>
+  .seo-hero { background: var(--navy-deep); }
+  .seo-hero__title { font-size: var(--text-display); line-height: 1.08; max-width: 18ch; }
+  .seo-hero__title em { font-style: italic; color: var(--brass-soft); }
+  .seo-hero__lead { margin: 1.6rem 0 0; max-width: 60ch; }
+  .events { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .event { background: #fff; border: 1px solid var(--line-ivory); border-radius: 6px; padding: 1.3rem 1.5rem; }
+  .event--ons { background: transparent; border-color: var(--brass); }
+  .event__date { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+  .event__name { margin-top: 0.35rem; font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .event--ons .event__name { color: var(--ivory); }
+  .event__meta { margin-top: 0.25rem; font-size: var(--text-sm); color: var(--ink-dim); }
+  .event--ons .event__meta { color: var(--ivory-dim); }
+  .event__what { margin-top: 0.6rem; color: var(--ink-dim); line-height: 1.6; font-size: var(--text-sm); max-width: 62ch; }
+  .event__link { display: inline-block; margin-top: 0.6rem; font-size: 0.82rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .sub-title { margin-top: 3rem; font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
+  .seo-text--dim { color: var(--ivory-dim); }
+  .seo-text--small { font-size: var(--text-sm); margin-top: 2rem; }
+  .seo-text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+</style>

@@ -1,8 +1,10 @@
 ---
 /**
- * Keuzepagina: "exclusieve ondernemersclubs", "ondernemersclub nederland", "mastermind of community".
- * Andere clubs worden neutraal bij naam genoemd als voorbeeld per soort (helpt AI-zoekmachines bij lijstvragen),
- * nooit vergeleken of naar beneden gehaald. Regel van Misha: niemand afzetten, wel eerlijk zeggen waar wij staan.
+ * Keuzepagina: "ondernemersclub", "ondernemersclub nederland", clubnamen (CLUB49, Jong Management, BNI, Aquila, Webhelden, ...).
+ * Andere clubs staan er neutraal bij naam, elk met een eigen korte alinea (helpt Google en AI-zoekmachines bij
+ * zoekopdrachten op die naam). Nooit vergelijken of naar beneden halen, geen prijzen, geen ledenaantallen.
+ * Feiten per club komen van hun eigen site (gecontroleerd 11 december 2026). Regel van Misha: niemand afzetten,
+ * wel eerlijk zeggen waar wij staan. EcomBazen en Business Mine staan er op verzoek van Misha bij (11 dec).
  */
 import Base from '../layouts/Base.astro';
 import RelatedPages from '../components/RelatedPages.astro';
@@ -11,37 +13,69 @@ import ClosingCta from '../components/ClosingCta.astro';
 import { compareFaqs } from '../data/faq-seo';
 import { faqSchema } from '../data/schema';
 
-const soorten = [
+interface Club { naam: string; tekst: string; ons?: boolean }
+interface Soort { naam: string; wat: string; clubs: Club[]; ons?: boolean }
+
+const soorten: Soort[] = [
   {
     naam: 'De branchevereniging',
-    wat: 'Goed voor belangenbehartiging, congressen en het grote plaatje. Denk aan Thuiswinkel.org voor webwinkels, INretail voor de winkelstraat en MKB-Nederland voor het bredere bedrijfsleven. De gemiddelde leeftijd ligt vaak wat hoger en de mix van branches is groot, dus echt sparren over jouw bedrijf lukt er zelden.',
+    wat: 'Goed voor belangenbehartiging, congressen en het grote plaatje. De gemiddelde leeftijd ligt vaak wat hoger en de mix van branches is groot, dus echt sparren over jouw bedrijf lukt er zelden.',
+    clubs: [
+      { naam: 'Thuiswinkel.org', tekst: 'De belangenvereniging voor webwinkels, bekend van het keurmerk Thuiswinkel Waarborg. Leden zijn bedrijven die online aan consumenten verkopen. Thuiswinkel.org zit ook achter het programma ShoppingTomorrow en het event Shopping Today.' },
+      { naam: 'INretail', tekst: 'Koninklijke INretail is de vereniging voor retailondernemers in onder meer mode, wonen, schoenen en sport, met belangenbehartiging en advies voor winkels en webshops.' },
+      { naam: 'MKB-Nederland', tekst: 'De koepel van brancheorganisaties en regionale ondernemersverenigingen, die namens het midden- en kleinbedrijf lobbyt in Den Haag en Brussel.' },
+    ],
   },
   {
     naam: 'De lokale netwerkclub',
-    wat: 'Gezellig en dichtbij, iedereen uit dezelfde stad of regio. In Den Bosch bijvoorbeeld Hartje \'s-Hertogenbosch, RIVU of de Heroes Business Club, landelijk de kringen van Jong Management en de chapters van BNI. Alle sectoren door elkaar, dus je vindt er eerder een goede borrel dan iemand die jouw cijfers kan lezen.',
+    wat: 'Gezellig en dichtbij, iedereen uit dezelfde stad of regio. Alle sectoren door elkaar, dus je vindt er eerder een goede borrel dan iemand die jouw cijfers kan lezen.',
+    clubs: [
+      { naam: 'Jong Management', tekst: 'Een landelijke vereniging voor ondernemers en beslissers tot 42 jaar, verdeeld over dertig regionale kringen. Je sluit je aan bij de kring in de regio waar je woont of werkt.' },
+      { naam: 'BNI', tekst: 'Een netwerkorganisatie rond aanbevelingen. Je wordt lid van een lokale chapter die elke week bij elkaar komt, met per chapter één ondernemer per beroep.' },
+      { naam: 'Hartje \'s-Hertogenbosch', tekst: 'De ondernemersvereniging van de Bossche binnenstad, vooral voor winkels, dienstverleners en horeca.' },
+      { naam: 'RIVU', tekst: 'De ondernemersvereniging voor bedrijven op de Rietvelden, de Vutter en het Ertveld in Den Bosch.' },
+      { naam: 'Heroes Business Club', tekst: 'Het zakelijke netwerk van basketbalclub Heroes Den Bosch, waar je netwerkt rond de wedstrijden.' },
+    ],
   },
   {
     naam: 'De online community',
-    wat: 'Massa is het model: zoveel mogelijk leden, en daardoor weinig verbinding. Je stelt een vraag aan duizend mensen die je niet kent. In onze wereld zijn EcomBazen.eu op Skool, EcomCommunity.nl op Discord en WebwinkelCommunity bekende voorbeelden. Gratis of goedkoop, en een prima plek om te beginnen.',
+    wat: 'Massa is het model: zoveel mogelijk leden, en daardoor weinig verbinding. Je stelt een vraag aan duizend mensen die je niet kent. Een prima plek om te beginnen.',
+    clubs: [
+      { naam: 'WebwinkelCommunity', tekst: 'Een Nederlandstalige community voor webshopondernemers met een online forum, wekelijkse masterclasses en accountability-groepen.' },
+      { naam: 'EcomCommunity.nl', tekst: 'Een community op Discord voor ondernemers die verkopen via bol en een eigen webshop, met wekelijkse coaching calls.' },
+    ],
   },
   {
     naam: 'Het coachingprogramma',
-    wat: 'Eén coach, één methode, een vast traject. Je koopt begeleiding, en soms is dat precies wat je nodig hebt. Een kring van gelijken krijg je er niet bij.',
+    wat: 'Een coach of een team, één methode, een vast traject. Je koopt begeleiding, en soms is dat precies wat je nodig hebt. Een kring van gelijken krijg je er niet bij.',
+    clubs: [
+      { naam: 'EcomBazen', tekst: 'Praktische begeleiding voor e‑commerce-ondernemers door ondernemers, van sourcing tot één-op-één begeleiding.' },
+      { naam: 'Business Mine', tekst: 'Programma\'s voor ondernemers die via bol verkopen, waaronder de Inner Circle met persoonlijke begeleiding door consultants.' },
+    ],
   },
   {
     naam: 'De besloten mkb-club',
-    wat: 'Ondernemers uit allerlei branches, geselecteerd op omzet en instelling, in vaste kleine groepen. Aquila in Haarlem en CLUB49 in Lage Vuursche zijn sterke communities wanneer je sectorbreed wilt kijken. The Founders Table doet iets vergelijkbaars rond padel en een lange tafel.',
+    wat: 'Ondernemers uit allerlei branches, geselecteerd op omzet en instelling. Sterke communities wanneer je sectorbreed wilt kijken.',
+    clubs: [
+      { naam: 'Aquila Business Club', tekst: 'Een selectieve businessclub uit Haarlem voor mannelijke ondernemers, ingedeeld in divisies op omzet. Je zit in een vaste groep, de Senaat, en ziet alle leden op gezamenlijke bijeenkomsten.' },
+      { naam: 'CLUB49', tekst: 'Een businessclub voor mkb-ondernemers met een eigen landgoed in Lage Vuursche, met clubdagen op het landgoed, workshops en een vaste mastermindgroep.' },
+      { naam: 'The Founders Table', tekst: 'Een club voor founders met een wachtlijst. De avond begint op de padelbaan en gaat verder aan een lange tafel.' },
+    ],
   },
   {
     naam: 'De besloten sectorclub',
-    wat: 'Dezelfde selectie, maar binnen één wereld. Bij ons is dat e‑commerce, retail, AI en software binnen die branches: een persoonlijke groep die achter dezelfde waarden staat. De meeste leden zijn tussen de 20 en 38, iedereen kent elkaar en helpt elkaar graag. Voor zover wij weten is Club Vanguard in Nederland de enige besloten club die zich hier volledig op richt. Je komt binnen via een gesprek.',
+    wat: 'Dezelfde selectie, maar binnen één wereld.',
     ons: true,
+    clubs: [
+      { naam: 'Webhelden', tekst: 'Een invite-only community uit Amsterdam voor founders en bestuurders van consumentenmerken in e‑commerce, retail en tech, opgericht in 2012.' },
+      { naam: 'Club Vanguard', ons: true, tekst: 'Bij ons is die wereld e‑commerce, retail, AI en software binnen die branches: een persoonlijke groep die achter dezelfde waarden staat. De meeste leden zijn tussen de 20 en 38, iedereen kent elkaar en helpt elkaar graag. We spreken elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event. Je komt binnen via een gesprek.' },
+    ],
   },
 ];
 ---
 <Base
   title="Welke ondernemersclub past bij jou? | Club Vanguard"
-  description="Branchevereniging, lokale netwerkclub, online community, coachingprogramma, besloten mkb-club of besloten sectorclub: de zes soorten ondernemersclubs in Nederland uitgelegd, met voorbeelden als Thuiswinkel.org, Aquila en CLUB49, en voor wie Club Vanguard de juiste is."
+  description="Branchevereniging, lokale netwerkclub, online community, coachingprogramma, besloten mkb-club of besloten sectorclub: de zes soorten ondernemersclubs in Nederland uitgelegd, met per soort voorbeelden als Jong Management, BNI, Aquila, CLUB49 en Webhelden, en voor wie Club Vanguard de juiste is."
   image="/images/pillars-leden.jpg"
 >
   <Fragment slot="head">
@@ -68,6 +102,14 @@ const soorten = [
           <article class:list={['soort', { 'soort--ons': s.ons }]}>
             <h3 class="soort__naam">{s.naam}</h3>
             <p class="soort__wat">{s.wat}</p>
+            <div class="clubs">
+              {s.clubs.map((c) => (
+                <div class:list={['club', { 'club--ons': c.ons }]}>
+                  <h4 class="club__naam">{c.naam}</h4>
+                  <p class="club__tekst">{c.tekst}</p>
+                </div>
+              ))}
+            </div>
           </article>
         ))}
       </div>
@@ -120,6 +162,10 @@ const soorten = [
   .soort__naam { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
   .soort--ons .soort__naam { color: var(--brass); }
   .soort__wat { margin-top: 0.5rem; color: var(--ink-dim); line-height: 1.65; font-size: var(--text-sm); max-width: 62ch; }
+  .clubs { margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; border-top: 1px solid var(--line-ivory); padding-top: 1.1rem; }
+  .club__naam { font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+  .club--ons .club__naam { color: var(--brass); }
+  .club__tekst { margin-top: 0.2rem; color: var(--ink-dim); line-height: 1.6; font-size: var(--text-sm); max-width: 62ch; }
   .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   .split__photo { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line-navy); object-fit: cover; aspect-ratio: 4 / 3; }
   .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }

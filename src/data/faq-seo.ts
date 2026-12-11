@@ -118,7 +118,21 @@ export const compareFaqs: FaqItem[] = [
     question: 'Wat is het verschil tussen Club Vanguard en clubs als Aquila of CLUB49?',
     answer: [
       'Aquila en CLUB49 zijn besloten clubs voor mkb-ondernemers uit allerlei branches, geselecteerd op omzet en instelling, met vaste kleine groepen. Dat werkt goed als je juist buiten je eigen vak wilt kijken.',
-      'Club Vanguard selecteert op dezelfde manier, maar binnen één wereld: e-commerce, retail, AI en software. Je zit dus aan tafel met mensen die jouw kanalen, marges en tooling kennen. Voor zover wij weten is er in Nederland geen andere besloten club die zich volledig op deze wereld richt.',
+      'Club Vanguard selecteert op dezelfde manier, maar binnen één wereld: e-commerce, retail, AI en software. Je zit dus aan tafel met mensen die jouw kanalen, marges en tooling kennen.',
+    ],
+  },
+  {
+    question: 'Wat is het verschil tussen Club Vanguard en Jong Management of BNI?',
+    answer: [
+      'Jong Management en BNI zijn regionaal georganiseerd en brengen ondernemers uit alle sectoren samen. Jong Management werkt met kringen per regio voor ondernemers en beslissers tot 42 jaar, BNI met lokale chapters die elke week bij elkaar komen rond aanbevelingen.',
+      'Club Vanguard is landelijk en zit in één wereld: e-commerce, retail, AI en software. De meeste leden zijn tussen de 20 en 38 jaar.',
+    ],
+  },
+  {
+    question: 'Wat is het verschil tussen Club Vanguard en Webhelden?',
+    answer: [
+      'Webhelden is een invite-only community uit Amsterdam voor founders en bestuurders van consumentenmerken in e-commerce, retail en tech, opgericht in 2012.',
+      'Club Vanguard is een besloten club voor e-commerce-, retail- en AI-ondernemers, als merkeigenaar rond of boven de miljoen omzet. Leden spreken elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event. Je komt binnen via een aanvraag en een gesprek van een halfuur.',
     ],
   },
   {
@@ -143,6 +157,12 @@ export const aiFaqs: FaqItem[] = [
     ],
   },
   {
+    question: 'Waar zetten leden AI-automatisering voor in?',
+    answer: [
+      'Voor het werk dat elke week terugkomt in een webshop: productteksten en content, klantenservice, advertenties, inkoop en forecasting. Leden laten in de groepsapp zien wat ze hebben gebouwd en wat het opleverde.',
+    ],
+  },
+  {
     question: 'Waar gaat het over als het over AI gaat?',
     answer: [
       'Over wat werkt in een echt bedrijf: content, klantenservice, advertenties, inkoop, forecasting en automatisering van het werk dat niemand graag doet. En over hoe leden apps bouwen die echt geld opleveren en meer waarde creëren voor hun klanten.',
@@ -151,6 +171,13 @@ export const aiFaqs: FaqItem[] = [
 ];
 
 export const d2cFaqs: FaqItem[] = [
+  {
+    question: 'Wat is een D2C community?',
+    answer: [
+      'D2C staat voor direct-to-consumer, ook wel DTC: merken die rechtstreeks aan de consument verkopen, zonder tussenhandel. Een D2C community is een groep van die merkeigenaren die kennis en ervaring met elkaar delen.',
+      'Club Vanguard is zo\'n groep in Nederland. Het is een besloten club, je komt binnen via een aanvraag en een gesprek van een halfuur.',
+    ],
+  },
   {
     question: 'Welke community is er voor Shopify- en D2C-merken in Nederland?',
     answer: [
@@ -172,6 +199,13 @@ export const d2cFaqs: FaqItem[] = [
 ];
 
 export const agencyFaqs: FaqItem[] = [
+  {
+    question: 'Hoe kies je een e-commerce agency of bureau?',
+    answer: [
+      'Vraag het aan merkeigenaren die al met een bureau werken. Zij weten wat een Shopify-, bol- of Amazon-bureau in de praktijk oplevert en waar je op moet letten in de afspraken.',
+      'Bij Club Vanguard zitten merkeigenaren en oprichters van agencies aan dezelfde tafel, dus je hoort het van beide kanten.',
+    ],
+  },
   {
     question: 'Waar kunnen e-commerce marketeers, agencies en freelancers netwerken met merkeigenaren?',
     answer: [
@@ -209,6 +243,37 @@ export const spanjeFaqs: FaqItem[] = [
     question: 'Organiseert Club Vanguard ook iets in Spanje?',
     answer: [
       'Soms spreken leden af in Spanje, en één keer per jaar reizen we met de club naar het buitenland.',
+    ],
+  },
+];
+
+export const eventsFaqs: FaqItem[] = [
+  {
+    question: 'Welke e-commerce events zijn er in 2027 in Nederland?',
+    answer: [
+      'Bekende vakevents zijn de Webwinkel Vakdagen op 7 en 8 april in de Jaarbeurs in Utrecht, Emerce E-commerce Live! op 10 juni in Rotterdam, Shopping Today op 7 oktober in Utrecht en Emerce EDAY op 4 november in Amsterdam. De Shopping Awards worden op 1 april uitgereikt in Noordwijk.',
+      'Club Vanguard organiseert daarnaast het hele jaar door eigen club events en dinners voor e-commerce-, retail- en AI-ondernemers.',
+    ],
+  },
+  {
+    question: 'Wanneer zijn de Webwinkel Vakdagen 2027?',
+    answer: ['Op woensdag 7 en donderdag 8 april 2027 in de Jaarbeurs in Utrecht.'],
+  },
+  {
+    question: 'Wanneer is Emerce EDAY 2027?',
+    answer: ['Op donderdag 4 november 2027 in de Kromhouthal in Amsterdam.'],
+  },
+  {
+    question: 'Wanneer is ShoppingTomorrow in 2027?',
+    answer: [
+      'De data van het programma ShoppingTomorrow voor 2027 zijn nog niet bekend. Shopping Today, het bijbehorende kennisevent van Thuiswinkel.org, is op 7 oktober 2027 in DeFabrique in Utrecht.',
+    ],
+  },
+  {
+    question: 'Welke events organiseert Club Vanguard in 2027?',
+    answer: [
+      'Leden spreken elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event, een dinner of een activiteit. Eén keer per jaar reizen we met de club naar het buitenland.',
+      'Het eerste club event van 2027 is The Next Chapter op 23 januari op Kasteel Woerden. De actuele agenda staat op de site.',
     ],
   },
 ];

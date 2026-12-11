@@ -13,6 +13,7 @@ const PAGES: Array<[path: string, priority: string]> = [
   ['/shopify-d2c-community/', '0.7'],
   ['/e-commerce-agencies-freelancers/', '0.7'],
   ['/nederlandse-ondernemers-spanje/', '0.6'],
+  ['/e-commerce-events-2027/', '0.7'],
   ['/aanvragen/', '0.7'],
   ['/join/', '0.5'],
   // ['/events/the-next-chapter/', '0.8'], // tijdelijk offline
