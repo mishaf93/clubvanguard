@@ -79,6 +79,23 @@ export const pastEvents: PastEvent[] = [
   },
 ];
 
+/** Oudere edities: compacte tegels onder de uitgelichte terugblik, nieuwste eerst. */
+export interface ArchiveEvent {
+  title: string;
+  dateLabel: string;
+  note: string;
+  photo: string;
+}
+
+export const archiveEvents: ArchiveEvent[] = [
+  {
+    title: 'Montfoort',
+    dateLabel: '11 mei 2023',
+    note: 'Het eerste Vanguard-event.',
+    photo: 'past-2023-05-montfoort.jpg',
+  },
+];
+
 export const eventCategories = [
   {
     title: 'Club events',

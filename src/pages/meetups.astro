@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { eventCategories, pastEvents } from '../data/events.ts';
+import { archiveEvents, eventCategories, pastEvents } from '../data/events.ts';
 import { upcomingAgenda } from '../data/agenda';
 import Agenda from '../components/Agenda.astro';
 import SignupForm from '../components/SignupForm.astro';
@@ -57,6 +57,28 @@ const meetupBenefits = [
           </article>
         ))}
       </div>
+      {archiveEvents.length > 0 && (
+        <div class="archive">
+          <h3 class="archive__title">Eerder</h3>
+          <ul class="archive__grid">
+            {archiveEvents.map((ev) => (
+              <li class="archive__item">
+                <img
+                  src={`/images/${ev.photo}`}
+                  alt={`${ev.title}, ${ev.dateLabel}`}
+                  class="site-photo archive__photo"
+                  loading="lazy"
+                  width="1400"
+                  height="933"
+                />
+                <p class="archive__date">{ev.dateLabel}</p>
+                <p class="archive__name">{ev.title}</p>
+                <p class="archive__note">{ev.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 
@@ -200,6 +222,53 @@ const meetupBenefits = [
     text-decoration: none;
   }
   .past__link:hover { text-decoration: underline; }
+
+  .archive { margin-top: clamp(2.5rem, 6vw, 4rem); }
+  .archive__title {
+    font-size: var(--text-lg);
+  }
+  .archive__grid {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .archive__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    filter: saturate(0.85);
+  }
+  .archive__date {
+    margin-top: 0.9rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .archive__name {
+    margin-top: 0.3rem;
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: var(--text-lg);
+    color: var(--ink);
+  }
+  .archive__note {
+    margin-top: 0.3rem;
+    font-size: var(--text-sm);
+    color: var(--ink-dim);
+  }
+  @media (max-width: 900px) {
+    .archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .archive__grid { grid-template-columns: 1fr; }
+  }
 
   .next {
     background: var(--navy-deep);
