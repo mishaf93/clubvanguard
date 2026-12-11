@@ -72,7 +72,7 @@ const {
                         : `Nog ${item.spotsLeft} ${item.spotsLeft === 1 ? 'plek' : 'plekken'} vrij`}
                   </p>
                 )}
-                {!hasSpots && item.detailUrl && item.appEventCode && (
+                {!hasSpots && (item.detailUrl || item.signupUrl) && item.appEventCode && (
                   <p
                     class="agenda__spots"
                     data-live-event={item.appEventCode}

@@ -1,4 +1,4 @@
-import { DINNER_SIGNUP_URL } from './form';
+import { JAN_EVENT_SIGNUP_URL, DINNER_SIGNUP_URL } from './form';
 
 /**
  * Agenda voor de komende drie maanden, getoond op /join/.
@@ -68,6 +68,7 @@ export const agenda: AgendaItem[] = [
     // src/pages/events/_the-next-chapter.astro hernoemen zonder underscore.
     // detailUrl: '/events/the-next-chapter/',
     appEventCode: '5RRA5T89',
+    signupUrl: JAN_EVENT_SIGNUP_URL,
     image: 'kasteel-woerden.jpg',
   },
   {
