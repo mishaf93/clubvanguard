@@ -96,6 +96,7 @@ const venuePhotos = [
   ctaLabel={CLOSED ? 'Volgende editie' : 'Claim je ticket'}
   alert={alertText}
   alertTone={CLOSED ? 'neutral' : 'alert'}
+  noindex={Astro.url.pathname.includes('preview')}
 >
   <!-- ============ HERO ============ -->
   <section class="ev-hero">
