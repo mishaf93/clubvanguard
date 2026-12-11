@@ -51,15 +51,18 @@ export const agenda: AgendaItem[] = [
     date: '2026-12-18',
     time: '18:30',
     location: 'Locatie volgt per mail',
-    spotsLeft: 4,
+    spotsLeft: 0,
     signupUrl: DINNER_SIGNUP_URL,
   },
   {
     slug: 'club-event-2027-01',
     type: 'Club event',
-    title: 'Club Event · januari',
+    title: 'Vanguard Event · The Next Chapter',
     date: '2027-01-23',
-    location: 'Locatie volgt',
+    time: '12:00',
+    location: 'Kasteel Woerden',
+    detailUrl: '/events/the-next-chapter-23-januari/',
+    image: 'kasteel-woerden.jpg',
   },
 ];
 

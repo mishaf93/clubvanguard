@@ -151,25 +151,47 @@ const membershipPerks = [
     </div>
   </section>
 
-  <section class="section section--ivory values">
+  <section class="section section--ivory values" id="missie-visie-kernwaarden">
     <div class="container">
-      <p class="eyebrow">Onze waarden</p>
-      <h2 class="section-title">Geen loze woorden, maar hoe we beslissen</h2>
+      <p class="eyebrow">Waar we voor staan</p>
+      <h2 class="section-title">Visie, missie en kernwaarden</h2>
+      <div class="purpose">
+        <article class="purpose__item">
+          <h3 class="purpose__label">Onze visie</h3>
+          <p class="purpose__statement">
+            Een beweging van toonaangevende e-commerce leiders waarin zakelijk
+            succes en persoonlijk geluk elkaar versterken.
+          </p>
+        </article>
+        <article class="purpose__item">
+          <h3 class="purpose__label">Onze missie</h3>
+          <p class="purpose__statement">
+            Toonaangevende e-commerce ondernemers verbinden in een exclusief
+            netwerk waarin we samen bouwen aan duurzaam zakelijk succes,
+            waardevolle relaties en onvergetelijke ervaringen.
+          </p>
+        </article>
+      </div>
+
+      <h3 class="values__heading">Onze kernwaarden</h3>
+      <p class="values__lead">
+        De kaders waarbinnen we onze missie uitdragen en de visie waarmaken.
+      </p>
       <div class="values__grid">
         <div class="values__item">
-          <h3>Integriteit</h3>
-          <p>We zeggen wat we doen en doen wat we zeggen. Vertrouwen is de basis van elke relatie en elk gesprek.</p>
-        </div>
-        <div class="values__item values__item--share">
-          <h3>Onvoorwaardelijk delen</h3>
-          <p>Geen 'geven en nemen', maar geven en ontvangen.</p>
-        </div>
-        <div class="values__item">
-          <h3>No Ego</h3>
+          <h4>No Ego</h4>
           <p>We laten ons ego buiten. We willen samen winnen.</p>
         </div>
+        <div class="values__item values__item--share">
+          <h4>Onvoorwaardelijk delen</h4>
+          <p>Je deelt wat werkt, zonder er iets voor terug te verwachten. Geen 'geven en nemen', maar geven en ontvangen.</p>
+        </div>
         <div class="values__item">
-          <h3>Verbinding</h3>
+          <h4>Integriteit</h4>
+          <p>We zeggen wat we doen en doen wat we zeggen. Vertrouwen is de basis van elke relatie en elk gesprek.</p>
+        </div>
+        <div class="values__item">
+          <h4>Oprechte verbinding</h4>
           <p>Echte relaties boven oppervlakkige netwerken. Zakelijk begint het, persoonlijk wordt het.</p>
         </div>
       </div>
@@ -326,17 +348,55 @@ const membershipPerks = [
     color: var(--ivory-dim);
   }
 
+  .purpose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-top: 3rem;
+  }
+  .purpose__item {
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--brass);
+  }
+  .purpose__label {
+    font-family: var(--font-body, inherit);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .purpose__statement {
+    margin-top: 0.9rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .values__heading {
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+    font-size: var(--text-lg);
+  }
+  .values__lead {
+    margin-top: 0.6rem;
+    max-width: 52ch;
+    color: var(--ink-dim);
+    line-height: 1.7;
+  }
+  @media (max-width: 760px) {
+    .purpose { grid-template-columns: 1fr; }
+  }
   .values__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 2rem;
-    margin-top: 3rem;
+    margin-top: 2.2rem;
   }
-  .values__item h3 {
+  .values__item h4 {
     font-size: var(--text-lg);
     color: var(--brass);
   }
-  .values__item--share h3 {
+  .values__item--share h4 {
     font-size: clamp(1.05rem, 1.8vw, 1.3rem);
     white-space: nowrap;
   }
@@ -461,6 +521,6 @@ const membershipPerks = [
       order: -1;
     }
     .membership__grid { grid-template-columns: 1fr; }
-    .values__item--share h3 { white-space: normal; }
+    .values__item--share h4 { white-space: normal; }
   }
 </style>

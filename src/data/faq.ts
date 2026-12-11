@@ -196,3 +196,58 @@ export const deepDiveFaqs: FaqItem[] = [
     answer: ['In principe niets, alles wordt voor je klaargelegd. Het helpt wel als je alvast hebt nagedacht over het afgelopen jaar.'],
   },
 ];
+
+export const nextChapterFaqs: FaqItem[] = [
+  {
+    question: 'Voor wie is The Next Chapter bedoeld?',
+    answer: [
+      'Voor Vanguard-leden en voor sterke e-commerce ondernemers uit hun netwerk. Ondernemers die zelf aan het bouwen zijn en het jaar scherp willen beginnen.',
+    ],
+  },
+  {
+    question: 'Wat kost een ticket?',
+    answer: [
+      'Een ticket kost €117. De eerste 10 tickets zijn early bird en kosten €97.',
+      'Het diner na afloop is optioneel en valt daarbuiten.',
+    ],
+  },
+  {
+    question: 'Hoeveel plekken zijn er?',
+    answer: [
+      'Vijftig. De vorige editie was volledig uitverkocht, dus wacht niet te lang. Bij vijftig aanmeldingen gaat de inschrijving dicht.',
+    ],
+  },
+  {
+    question: 'Wie is de spreker?',
+    answer: [
+      'Dat maken we binnenkort bekend. We halen in ieder geval één bijzondere spreker naar Vanguard, iemand die de meesten nog niet kennen.',
+    ],
+  },
+  {
+    question: 'Hoe ziet de dag eruit?',
+    answer: [
+      'We beginnen om 12:00 en het programma loopt tot 17:30, met de sessie in de Floris V-zaal en ruim de tijd om te netwerken.',
+      'Aansluitend is er van 18:00 tot 21:00 een diner op het kasteel voor wie wil.',
+    ],
+  },
+  {
+    question: 'Ik wil blijven dineren, hoe geef ik dat door?',
+    answer: ['Geef het door bij je aanmelding. Het diner is optioneel, begint om 18:00 en duurt tot ongeveer 21:00. We eten op het kasteel zelf.'],
+  },
+  {
+    question: 'Hoe meld ik me aan?',
+    answer: ['Via het intakeformulier, de knop "Claim je ticket" op deze pagina brengt je er direct naartoe. Geef daar ook door of je blijft dineren.'],
+  },
+  {
+    question: 'Kan ik iemand uitnodigen?',
+    answer: [
+      'Ja. Ken je een sterke ondernemer die een waardevolle toevoeging is aan de community? Stuur deze pagina door, dan meldt hij of zij zich aan via het intakeformulier. Elke gast telt mee binnen de vijftig plekken.',
+    ],
+  },
+  {
+    question: 'Waar is het en hoe kom ik er?',
+    answer: [
+      'Op Kasteel Woerden, Kasteel 3, 3441 BZ Woerden. Het kasteel ligt in het centrum van Woerden, vlak bij de A12 tussen Utrecht en Den Haag.',
+    ],
+  },
+];
