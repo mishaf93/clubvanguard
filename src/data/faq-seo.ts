@@ -277,3 +277,42 @@ export const eventsFaqs: FaqItem[] = [
     ],
   },
 ];
+
+export const marketplaceFaqs: FaqItem[] = [
+  {
+    question: 'Is er een community voor Amazon-verkopers in Nederland?',
+    answer: [
+      'Club Vanguard is een besloten club voor merkeigenaren die verkopen via Amazon, bol, hun eigen webshop en retailplatformen. Leden helpen elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event.',
+    ],
+  },
+  {
+    question: 'Is er een community voor bol-verkopers?',
+    answer: [
+      'Ja. Bij Club Vanguard zitten merkeigenaren die via bol verkopen, vaak naast Amazon en hun eigen webshop. Je komt binnen via een aanvraag en een gesprek van een halfuur.',
+    ],
+  },
+  {
+    question: 'Welke marketplaces zijn er in Nederland?',
+    answer: [
+      'De grootste voor verkopers zijn bol en Amazon. Daarnaast kun je verkopen via Kaufland, TikTok Shop, MediaMarkt, Decathlon, de ANWB en Zalando. Via OTTO Market verkoop je vanuit Nederland naar Duitsland.',
+    ],
+  },
+  {
+    question: 'Kun je in Nederland verkopen via TikTok Shop?',
+    answer: [
+      'Ja, sinds 15 juni 2026. Je hebt een bedrijf met een inschrijving in het handelsregister en een btw-nummer nodig, en je meldt je aan via het TikTok Shop Seller Center.',
+    ],
+  },
+  {
+    question: 'Kun je als Nederlandse verkoper op Kaufland verkopen?',
+    answer: [
+      'Ja. Kaufland.nl is live sinds 8 september 2026, en met één account van Kaufland Global Marketplace verkoop je in negen Europese landen.',
+    ],
+  },
+  {
+    question: 'Voor wie is Club Vanguard?',
+    answer: [
+      'Voor merkeigenaren in e-commerce en retail, als richtlijn rond of boven de miljoen omzet, en voor oprichters van agencies en bouwers van AI-tools die voor zulke merken werken. De meeste leden zijn tussen de 20 en 38 jaar.',
+    ],
+  },
+];
