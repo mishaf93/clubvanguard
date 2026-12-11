@@ -273,7 +273,7 @@ export const eventsFaqs: FaqItem[] = [
     question: 'Welke events organiseert Club Vanguard in 2027?',
     answer: [
       'Leden spreken elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event, een dinner of een activiteit. Eén keer per jaar reizen we met de club naar het buitenland.',
-      'Het eerste club event van 2027 is The Next Chapter op 23 januari op Kasteel Woerden. De actuele agenda staat op de site.',
+      'Het eerste club event van 2027 is The Next Chapter op 23 januari op Kasteel Woerden. Eind maart volgt het Flagship Event, in mei de International Meetup en in november de Deep Dive. Daartussen zijn er dinners met co-working en padeltoernooien. De actuele agenda staat op de site.',
     ],
   },
 ];

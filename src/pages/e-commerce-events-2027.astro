@@ -13,6 +13,10 @@ import { eventsFaqs } from '../data/faq-seo';
 import { faqSchema } from '../data/schema';
 import { agenda } from '../data/agenda';
 import { vakevents, nogNietBekend, formatRange, CHECKED } from '../data/vakevents-2027';
+import { jaarplanning2027 } from '../data/jaarplanning-2027';
+
+const MAAND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const pad = (n: number) => String(n).padStart(2, '0');
 
 const LAND = { NL: 'Nederland', BE: 'België', DE: 'Duitsland', ES: 'Spanje', GB: 'Verenigd Koninkrijk', SE: 'Zweden', CZ: 'Tsjechië' };
 const KWARTALEN = [
@@ -54,6 +58,18 @@ const rows: Row[] = [
     name: a.title,
     meta: a.location,
     url: a.detailUrl ?? '/join/',
+    linkLabel: 'Bekijk in onze agenda',
+    regio: 'vanguard',
+    extern: false,
+  })),
+  // Maandplanning zonder vaste datum: sorteert achteraan in de maand (of vooraan bij 'begin').
+  ...jaarplanning2027.map((p): Row => ({
+    start: `2027-${pad(p.month)}-${p.when === 'begin' ? '00' : p.when === 'eind' ? '32' : '31'}`,
+    date: `${p.when === 'eind' ? 'Eind ' : p.when === 'begin' ? 'Begin ' : ''}${MAAND[p.month - 1]} 2027`,
+    name: p.title,
+    meta: '',
+    what: p.note,
+    url: '/join/',
     linkLabel: 'Bekijk in onze agenda',
     regio: 'vanguard',
     extern: false,
@@ -129,7 +145,7 @@ const eventsLd = {
                 <div class="event__body">
                   {r.regio === 'vanguard' && <p class="event__tag">Club Vanguard</p>}
                   <h3 class="event__name">{r.name}</h3>
-                  <p class="event__meta">{r.meta}</p>
+                  {r.meta && <p class="event__meta">{r.meta}</p>}
                   {r.what && <p class="event__what">{r.what}</p>}
                   {r.visitors && <p class="event__visitors">{r.visitors}</p>}
                   <a class="event__link" href={r.url} target={r.extern ? '_blank' : undefined} rel={r.extern ? 'noopener' : undefined}>{r.linkLabel} →</a>
@@ -171,7 +187,7 @@ const eventsLd = {
       <p class="seo-text seo-text--dim">
         Naast de vakevents hebben we onze eigen agenda. We spreken elkaar dagelijks in de groepsapp en zien
         elkaar twaalf keer per jaar op een club event, een dinner of een activiteit. Eén keer per jaar reizen we
-        samen naar het buitenland. Wat er voor 2027 al vaststaat, staat in de lijst hierboven.
+        samen naar het buitenland. Onze planning voor 2027 staat in de lijst hierboven. Waar nog geen datum bij staat, volgt die.
       </p>
       <p class="seo-text seo-text--dim">
         De actuele agenda met vrije plekken staat op <a href="/join/">de agendapagina</a>. Meekijken kan één keer
@@ -254,7 +270,7 @@ const eventsLd = {
   .event__visitors { margin-top: 0.45rem; font-size: 0.82rem; color: var(--ink); font-weight: 600; }
   .event__link { display: inline-block; margin-top: 0.6rem; font-size: 0.82rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .event--ons .event__name, .event--ons .event__link { color: var(--ivory); }
-  .event--ons .event__meta { color: var(--ivory-dim); }
+  .event--ons .event__meta, .event--ons .event__what { color: var(--ivory-dim); }
   .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
   .seo-text--dim { color: var(--ivory-dim); }
   .seo-text--small { font-size: var(--text-sm); margin-top: 2.5rem; }
