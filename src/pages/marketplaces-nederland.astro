@@ -40,16 +40,28 @@ import { marketplaces, CHECKED } from '../data/marketplaces';
       <div class="split__content">
         <h2 class="section-title">Waar het aan tafel over gaat.</h2>
         <p class="seo-text">
-          Welke marketplace past bij je merk, en welke laat je liggen? Hoe verdeel je je voorraad als je op vier
-          plekken tegelijk staat, en wat doe je met je prijs? Wanneer laat je het platform je logistiek doen, en
-          wanneer houd je het zelf in de hand?
+          Elke marketplace heeft zijn eigen uitdagingen. Welke past bij je merk, en welke laat je liggen? Hoe verdeel
+          je je voorraad als je op vier plekken tegelijk staat, en wat doe je met je prijs? Wanneer laat je het
+          platform je logistiek doen, en wanneer houd je het zelf in de hand?
         </p>
         <p class="seo-text">
           Onze leden verkopen via bol, Amazon en hun eigen Shopify-webshop, en steeds vaker via platformen als
-          Kaufland, Decathlon, de ANWB en MediaMarkt. Wie een kanaal al heeft opgezet, vertelt je hoe het ging.
+          Kaufland, Decathlon, de ANWB en MediaMarkt. Aan tafel delen ze hun best practices, de fouten die ze zelf
+          maakten en de cijfers erachter.
         </p>
+        <p class="topics__label">Onderwerpen die op tafel komen</p>
+        <ul class="topics">
+          <li>Accountgezondheid en blokkades</li>
+          <li>Content en productpagina's per kanaal</li>
+          <li>Prijs en zichtbaarheid naast andere verkopers</li>
+          <li>Voorraad, forecasting en fulfilment</li>
+          <li>Adverteren op bol, Amazon en Kaufland</li>
+          <li>Retouren en klantenservice</li>
+          <li>Btw, OSS en verkopen over de grens</li>
+          <li>De stap van marketplace naar retail</li>
+        </ul>
       </div>
-      <img src="/images/gallery-4.jpg" alt="Merkeigenaren in gesprek tijdens een Club Vanguard-event" class="site-photo split__photo" width="600" height="450" loading="lazy" />
+      <img src="/images/deepdive-werk.jpg" alt="Leden van Club Vanguard aan het werk tijdens de Interactive Deep Dive op Landgoed Mariënwaerdt" class="site-photo split__photo" width="600" height="450" loading="lazy" />
     </div>
   </section>
 
@@ -94,12 +106,18 @@ import { marketplaces, CHECKED } from '../data/marketplaces';
 
   <section class="section section--ivory">
     <div class="container split split--reverse">
-      <img src="/images/gallery-session.jpg" alt="Groepsfoto van leden van Club Vanguard" class="site-photo split__photo" width="600" height="450" loading="lazy" />
+      <img src="/images/marketplaces-salentein-diner.jpg" alt="Leden van Club Vanguard aan een lange tafel tijdens het diner op Landgoed Salentein" class="site-photo split__photo" width="600" height="450" loading="lazy" />
       <div class="split__content">
-        <h2 class="section-title">De groepsapp is je vraagbaak.</h2>
+        <h2 class="section-title">We delen ons netwerk.</h2>
         <p class="seo-text">
-          Een geblokkeerd account, een nieuwe marketplace die je wilt proberen of een retourpiek na de feestdagen:
-          je stelt je vraag in de groepsapp, en meestal heeft iemand het al eens meegemaakt. Op de club events gaan
+          Zoek je een contactpersoon bij een marketplace, een goede fulfilmentpartij of iemand die je advertenties
+          kan overnemen, dan kent een ander lid vaak de juiste persoon en stelt je voor. Die contacten bundelen we in
+          de community rolodex.
+        </p>
+        <p class="seo-text">
+          En de groepsapp is je vraagbaak. Een geblokkeerd account, een nieuwe marketplace die je wilt proberen of een
+          retourpiek na de feestdagen:
+          je stelt je vraag daar, en meestal heeft iemand het al eens meegemaakt. Op de club events gaan
           we er samen dieper in.
         </p>
         <p class="seo-text">
@@ -125,6 +143,11 @@ import { marketplaces, CHECKED } from '../data/marketplaces';
   .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
   .seo-text--dim { color: var(--ivory-dim); }
   .seo-text--small { font-size: var(--text-sm); margin-top: 2rem; }
+  .topics__label { margin-top: 2rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
+  .topics { margin: 0.8rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1.5rem; font-size: var(--text-sm); color: var(--ink); }
+  .topics li { padding-left: 1rem; position: relative; line-height: 1.5; }
+  .topics li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 1px; background: var(--brass); }
+  @media (max-width: 760px) { .topics { grid-template-columns: 1fr; } }
   .mp-nav { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .mp-nav a { font-size: 0.8rem; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--line-navy); color: var(--ivory); text-decoration: none; }
   .mp-nav a:hover { border-color: var(--brass); color: var(--brass-soft); }

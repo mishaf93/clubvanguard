@@ -282,7 +282,7 @@ export const marketplaceFaqs: FaqItem[] = [
   {
     question: 'Is er een community voor Amazon-verkopers in Nederland?',
     answer: [
-      'Club Vanguard is een besloten club voor merkeigenaren die verkopen via Amazon, bol, Kaufland, Decathlon, de ANWB, MediaMarkt en hun eigen webshop. Leden helpen elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event.',
+      'Club Vanguard is een besloten club voor merkeigenaren die verkopen via Amazon, bol, Kaufland, Decathlon, de ANWB, MediaMarkt en hun eigen webshop. Leden delen hun best practices en hun netwerk, helpen elkaar dagelijks in de groepsapp en zien elkaar twaalf keer per jaar op een club event.',
     ],
   },
   {
