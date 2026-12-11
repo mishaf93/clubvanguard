@@ -62,7 +62,7 @@ export const agenda: AgendaItem[] = [
     date: '2027-01-23',
     time: '12:00',
     location: 'Kasteel Woerden',
-    detailUrl: '/events/the-next-chapter-23-januari/',
+    detailUrl: '/events/the-next-chapter/',
     image: 'kasteel-woerden.jpg',
   },
   {
