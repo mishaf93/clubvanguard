@@ -60,6 +60,15 @@ export interface PastEvent {
 
 export const pastEvents: PastEvent[] = [
   {
+    title: 'Interactive Deep Dive',
+    dateLabel: '21 november 2026',
+    location: 'Landgoed Mariënwaerdt, Beesd',
+    summary:
+      'Dertig ondernemers op het landgoed. Twee uur interactieve Deep Dive om het jaar scherp af te sluiten, daarna open networking en diner. Volgeboekt.',
+    photo: 'mw-hero.jpg',
+    detailUrl: '/events/deep-dive-21-november/',
+  },
+  {
     title: 'The Shift · met Nils Janssens',
     dateLabel: '26 september 2026',
     location: 'Kasteel Maurick, Vught',

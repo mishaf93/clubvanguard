@@ -35,7 +35,7 @@ const meetupBenefits = [
   <section class="section section--ivory past" aria-labelledby="past-title">
     <div class="container">
       <p class="eyebrow">Terugblik</p>
-      <h2 id="past-title" class="section-title">Vorige editie</h2>
+      <h2 id="past-title" class="section-title">Vorige edities</h2>
       <div class="past__list">
         {pastEvents.map((ev) => (
           <article class="past__card">
@@ -147,6 +147,8 @@ const meetupBenefits = [
 <style>
   .past__list {
     margin-top: 2rem;
+    display: grid;
+    gap: 1.5rem;
   }
   .past__card {
     display: grid;
