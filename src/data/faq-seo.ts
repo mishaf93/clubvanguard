@@ -298,6 +298,12 @@ export const marketplaceFaqs: FaqItem[] = [
     ],
   },
   {
+    question: 'Via welke marketplaces verkoop je vanuit Nederland in Europa?',
+    answer: [
+      'Met een Amazon-account verkoop je ook in de andere Europese Amazon-winkels, en met Pan-Europese FBA verdeelt Amazon je voorraad over meerdere landen. Kaufland Global Marketplace brengt je met één account in negen landen, het Zalando Partner Program in vijfentwintig markten. TikTok Shop laat je met één registratie verkopen in de Europese landen waar het live is, en via OTTO Market verkoop je aan Duitse klanten.',
+    ],
+  },
+  {
     question: 'Kun je in Nederland verkopen via TikTok Shop?',
     answer: [
       'Ja, sinds 15 juni 2026. Je hebt een bedrijf met een inschrijving in het handelsregister en een btw-nummer nodig, en je meldt je aan via het TikTok Shop Seller Center.',
