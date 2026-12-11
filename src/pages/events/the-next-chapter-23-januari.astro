@@ -36,25 +36,30 @@ const whyBlocks = [
   {
     index: '01',
     title: 'Een zaal vol ondernemers op niveau.',
-    text: 'Vijftig e-commerce ondernemers die zelf aan het bouwen zijn. Je staat een middag tussen mensen die hetzelfde spel spelen en eerlijk vertellen wat bij hen werkt.',
+    text: 'Merkeigenaren, bureaus, AI-bouwers en freelancers uit de e-commerce wereld die echt iets hebben gebouwd. Je staat een middag tussen mensen die hetzelfde grote spel spelen en eerlijk vertellen wat bij hen werkt.',
   },
   {
     index: '02',
-    title: 'Een spreker van buiten je bubbel.',
-    text: 'We halen iemand naar Vanguard die de meesten nog niet kennen. Een sessie waar je weken later nog op terugkomt.',
+    title: 'Een sessie die je voelt.',
+    text: 'Met Brent Bakker ervaar je letterlijk waartoe je in staat bent. Je komt er weken later nog op terug.',
   },
   {
     index: '03',
     title: 'Een scherpe start van je jaar.',
     text: 'Je begint 2027 met nieuwe perspectieven, sterkere connecties en een hogere lat voor jezelf en je bedrijf.',
   },
+  {
+    index: '04',
+    title: 'Content voor je socials.',
+    text: 'We shooten de hele dag foto en video. Na afloop krijg je de beelden, zodat je ze op je eigen kanalen kunt gebruiken.',
+  },
 ];
 
 const programme = [
   { time: '12:00', title: 'Inloop', text: 'Ontvangst in het kasteel, koffie en de eerste gesprekken.', tag: 'Start' },
-  { time: 'Middag', title: 'De sessie', text: 'Het inhoudelijke deel van de dag in de Floris V-zaal, met in ieder geval één bijzondere spreker. De naam maken we binnenkort bekend.', tag: 'Floris V-zaal' },
+  { time: 'Middag', title: 'De sessie', text: 'Het inhoudelijke deel van de dag, met Brent Bakker als eerste spreker. Je ervaart letterlijk waartoe je in staat bent.', tag: 'Brent Bakker' },
   { time: 'Middag', title: 'Networking', text: 'Ruim de tijd om door te praten over de sessie en de rest van de groep te spreken.', tag: 'Tot 17:30' },
-  { time: '18:00', title: 'Diner', text: 'Voor wie wil: aansluitend samen aan tafel, gewoon op het kasteel. Geef het door bij je aanmelding.', tag: 'Optioneel · tot 21:00' },
+  { time: '18:00', title: 'Diner', text: 'Voor wie wil: aansluitend samen aan tafel, gewoon op het kasteel. Maximaal 30 plekken, wie het eerst komt.', tag: 'Optioneel · tot 21:00' },
 ];
 
 const icons = {
@@ -68,13 +73,13 @@ const icons = {
 
 const practical = [
   { label: 'Datum', value: 'Zaterdag 23 januari 2027', icon: icons.calendar },
-  { label: 'Locatie', value: 'Kasteel Woerden, Floris V-zaal', icon: icons.pin },
+  { label: 'Locatie', value: 'Kasteel Woerden', icon: icons.pin },
   { label: 'Tijd', value: '12:00 tot 17:30', icon: icons.clock },
   { label: 'Capaciteit', value: '50 ondernemers', icon: icons.users },
   { label: 'Early bird', value: 'Eerste 10 tickets voor €97', icon: icons.ticket },
-  { label: 'Ticket', value: '€117', icon: icons.ticket },
-  { label: 'Diner', value: '18:00 tot 21:00 op het kasteel, optioneel', icon: icons.plate },
-  { label: 'Adres', value: 'Kasteel 3, 3441 BZ Woerden', icon: icons.pin },
+  { label: 'Ticket', value: '€117. Voor leden inbegrepen', icon: icons.ticket },
+  { label: 'Diner', value: '18:00 tot 21:00, optioneel. Maximaal 30 plekken', icon: icons.plate },
+  { label: 'Meenemen', value: 'Niets, alles is geregeld', icon: icons.users },
 ];
 
 const venuePhotos = [
@@ -86,7 +91,7 @@ const venuePhotos = [
 ---
 <Landing
   title="23 januari · The Next Chapter op Kasteel Woerden | Club Vanguard"
-  description="Zaterdag 23 januari 2027 trappen we het jaar af op Kasteel Woerden. 50 e-commerce ondernemers, een bijzondere spreker in de Floris V-zaal en aansluitend een optioneel diner. De vorige editie was uitverkocht."
+  description="Zaterdag 23 januari 2027 trappen we het jaar af op Kasteel Woerden. Vijftig top e-commerce ondernemers, Brent Bakker als eerste spreker en aansluitend een optioneel diner. De vorige editie was uitverkocht."
   ctaHref={ctaUrl}
   ctaLabel={CLOSED ? 'Volgende editie' : 'Claim je ticket'}
   alert={alertText}
@@ -109,9 +114,9 @@ const venuePhotos = [
         The Next Chapter.<br /><em>Set the standard for 2027.</em>
       </h1>
       <p class="lead ev-hero__lead">
-        Zaterdag 23 januari trappen we het jaar af op Kasteel Woerden. Vijftig
-        e-commerce ondernemers onder het vijftiende-eeuwse dak van de
-        Floris&nbsp;V-zaal, een spreker die de zaal op scherp zet en daarna samen aan tafel.
+        Zaterdag 23 januari trappen we het jaar op een bijzondere manier af op
+        Kasteel Woerden. Vijftig top e-commerce ondernemers en een spreker die
+        de zaal op scherp zet. Wie erbij is, gaat 2027 anders in.
         {FULL && !PAST ? ' Alle 50 plekken zijn bezet.' : ''}
       </p>
       <div class="ev-hero__actions">
@@ -143,7 +148,7 @@ const venuePhotos = [
     <div class="container">
       <p class="eyebrow">Waarom deze editie</p>
       <h2 class="section-title section-title--lg ev-intro__heading">
-        In 2027 leggen we de lat binnen Vanguard weer een stuk hoger.
+        In 2027 leggen we de lat weer een stuk hoger.
       </h2>
 
       <div class="ev-intro__grid">
@@ -160,19 +165,20 @@ const venuePhotos = [
 
         <div class="ev-intro__body">
           <p>
-            Grotere ambities, sterkere connecties en nieuwe perspectieven. En
-            bovenal een omgeving waarin we elkaar blijven uitdagen om te groeien.
-            Daar beginnen we in januari direct mee.
+            Club Vanguard brengt e-commerce ondernemers op niveau samen:
+            merkeigenaren, bureaus, AI-bouwers en freelancers. Geen starters,
+            maar mensen die echt iets hebben gebouwd.
           </p>
           <p>
             Hoe kun je het nieuwe jaar beter aftrappen dan in een ruimte vol
             sterke ondernemers uit de e-commerce wereld, op een locatie die
-            indruk maakt en met een sessie waarvan de inzichten je nog lang
-            bijblijven?
+            indruk maakt en met een sessie waarin je letterlijk ervaart waartoe
+            je in staat bent? Commitment krijgt een andere betekenis.
           </p>
           <p>
-            Dit keer brengen we vijftig ondernemers samen. En we pakken weer
-            flink uit, zoals je van ons gewend bent.
+            Dit keer brengen we vijftig ondernemers samen. En we pakken flink
+            uit, met grotere ambities, sterkere connecties en nieuwe
+            perspectieven.
           </p>
           <p>
             Na het programma kun je blijven voor het diner, van 18:00 tot 21:00
@@ -187,45 +193,41 @@ const venuePhotos = [
   <section class="section ev-guest" id="spreker">
     <div class="container ev-guest__grid">
       <figure class="ev-guest__figure">
-        <div class="ev-mystery">
+        <div class="ev-speaker">
           <img
-            src="/images/kw-zaal-leeg.jpg"
-            alt=""
-            class="ev-mystery__bg"
-            width="1400"
-            height="1400"
+            src="/images/brent-bakker.jpg"
+            alt="Brent Bakker aan tafel, zwart-wit portret"
+            class="ev-speaker__photo"
+            width="1200"
+            height="1500"
             loading="lazy"
           />
-          <svg class="ev-mystery__figure" viewBox="0 0 200 220" role="img" aria-label="Silhouet van de spreker, de naam wordt nog bekendgemaakt">
-            <defs>
-              <linearGradient id="mystery-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#16263d" />
-                <stop offset="1" stop-color="#070f1b" />
-              </linearGradient>
-            </defs>
-            <g fill="url(#mystery-fill)" stroke="#b9945a" stroke-opacity="0.55" stroke-width="1.2">
-              <path d="M72 104c0 20-9 28-30 36C16 150 4 170 4 221h192c0-51-12-71-38-81-21-8-30-16-30-36z" />
-              <ellipse cx="100" cy="68" rx="37" ry="45" />
-            </g>
-            <text x="100" y="166" text-anchor="middle" class="ev-mystery__mark">?</text>
-          </svg>
-          <p class="ev-mystery__badge">Spreker · wordt binnenkort gedeeld</p>
+          <div class="ev-speaker__label">
+            <span class="ev-speaker__tag">Eerste spreker</span>
+            <span class="ev-speaker__name">Brent Bakker</span>
+          </div>
         </div>
       </figure>
       <div>
         <p class="eyebrow">De sessie</p>
         <h2 class="section-title section-title--lg">
-          Een spreker die de zaal op scherp zet.
+          Commitment krijgt een andere betekenis.
         </h2>
         <p class="ev-guest__text">
-          Ook inhoudelijk gaan we een stap verder. We halen in ieder geval één
-          bijzondere spreker naar Vanguard. Iemand die de meesten van jullie
-          waarschijnlijk nog niet kennen.
+          Brent Bakker coacht ondernemers en leiders op radicale eerlijkheid,
+          eigenaarschap en uitvoering. Bij hem gaat het om de toekomst waar je
+          je aan hebt gecommitteerd, niet om de toekomst waar je genoegen mee
+          neemt.
+        </p>
+        <p class="ev-guest__text">
+          Zijn sessie is geen verhaal om naar te luisteren. Je ervaart
+          letterlijk waartoe je in staat bent.
         </p>
         <div class="ev-guest__tease">
-          <p class="ev-guest__tease-label">Naam volgt</p>
+          <p class="ev-guest__tease-label">Meer volgt</p>
           <p class="ev-guest__tease-text">
-            We maken binnenkort bekend wie het is.
+            Brent is de eerste naam. Komen er meer sprekers bij, dan lees je
+            het hier.
           </p>
         </div>
       </div>
@@ -291,13 +293,13 @@ const venuePhotos = [
         <article class:list={['ev-tickets__card', !EARLY_BIRD && 'is-featured']}>
           <p class="ev-tickets__label">Regulier</p>
           <p class="ev-tickets__price">€117</p>
-          <p class="ev-tickets__text">Voor de overige 40 plekken, zolang er plek is.</p>
+          <p class="ev-tickets__text">Voor de overige plekken. Voor leden is het event inbegrepen.</p>
         </article>
       </div>
       <a href={ctaUrl} class="btn btn--solid" target="_blank" rel="noopener">Claim je ticket</a>
       <p class="ev-tickets__note">
         Aanmelden gaat via ons intakeformulier. Blijf je eten? Geef dat dan
-        meteen door.
+        meteen door, het diner heeft maximaal 30 plekken.
       </p>
     </div>
   </section>
@@ -334,7 +336,9 @@ const venuePhotos = [
           we na afloop samen, gewoon op het kasteel. Je hoeft nergens meer heen.
         </p>
         <p class="ev-dinner__text">
-          Het diner is optioneel. Geef bij je aanmelding door of je aanschuift.
+          Het diner is optioneel en heeft maximaal 30 plekken. Wie zich het
+          eerst aanmeldt, zit aan tafel. Naar allergieën en dieetwensen vragen
+          we op tijd.
         </p>
       </div>
       <img
@@ -352,11 +356,10 @@ const venuePhotos = [
   <section class="section section--ivory ev-practical" id="locatie">
     <div class="container">
       <p class="eyebrow">Locatie en praktisch</p>
-      <h2 class="section-title section-title--lg">Kasteel Woerden, Floris V-zaal.</h2>
+      <h2 class="section-title section-title--lg">Kasteel Woerden.</h2>
       <p class="ev-venue__lead">
         Een kasteel midden in Woerden, vlak bij de A12 tussen Utrecht en Den
-        Haag. We zitten in het pronkstuk van het gebouw: de Floris V-zaal,
-        bovenin het kasteel. Het houten dak uit de vijftiende eeuw is gebouwd
+        Haag. We zitten bovenin, in de Floris V-zaal. Het houten dak uit de vijftiende eeuw is gebouwd
         zoals ze toen zeilschepen bouwden en lijkt op een omgekeerd schip.
       </p>
       <div class="ev-venue__grid">
@@ -613,7 +616,7 @@ const venuePhotos = [
   /* ---------- Why ---------- */
   .ev-why__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     grid-template-rows: auto auto auto;
     gap: 2rem;
     margin-top: 3rem;
@@ -640,6 +643,10 @@ const venuePhotos = [
     font-size: var(--text-sm);
     color: var(--ink-dim);
     line-height: 1.7;
+  }
+
+  @media (max-width: 1150px) and (min-width: 901px) {
+    .ev-why__grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; }
   }
 
   /* ---------- Limit ---------- */
@@ -891,59 +898,55 @@ const venuePhotos = [
     .ev-practical__grid { grid-template-columns: 1fr; }
   }
 
-  /* ---------- Spreker-silhouet ---------- */
-  .ev-mystery {
+  /* ---------- Spreker ---------- */
+  .ev-speaker {
     position: relative;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     border: 1px solid var(--line-navy);
     border-radius: 6px;
     background: var(--navy-deep);
   }
-  .ev-mystery__bg {
+  .ev-speaker__photo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.5) saturate(0.85);
+    object-position: 50% 30%;
   }
-  .ev-mystery::after {
+  .ev-speaker::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(7, 15, 27, 0.92) 0%, rgba(7, 15, 27, 0.25) 55%, rgba(7, 15, 27, 0.35) 100%);
+    background: linear-gradient(to top, rgba(7, 15, 27, 0.94) 0%, rgba(7, 15, 27, 0.5) 30%, rgba(7, 15, 27, 0) 58%);
   }
-  .ev-mystery__figure {
+  .ev-speaker__label {
     position: absolute;
-    left: 50%;
-    bottom: -1px;
-    width: 74%;
-    transform: translateX(-50%);
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.4rem;
     z-index: 1;
-    filter: drop-shadow(0 0 28px rgba(201, 165, 92, 0.28));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
   }
-  .ev-mystery__mark {
-    font-family: var(--font-display);
-    font-size: 40px;
-    fill: #b9945a;
-  }
-  .ev-mystery__badge {
-    position: absolute;
-    left: 50%;
-    bottom: 1.1rem;
-    transform: translateX(-50%);
-    z-index: 2;
-    white-space: nowrap;
-    padding: 0.45rem 1rem;
+  .ev-speaker__tag {
+    padding: 0.35rem 0.85rem;
     font-size: var(--text-xs);
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--brass);
-    background: rgba(7, 15, 27, 0.82);
     border: 1px solid var(--brass);
     border-radius: 999px;
+  }
+  .ev-speaker__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    line-height: 1.05;
+    color: var(--ivory, #f2ede4);
   }
 
   /* ---------- Tickets ---------- */

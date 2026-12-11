@@ -201,13 +201,14 @@ export const nextChapterFaqs: FaqItem[] = [
   {
     question: 'Voor wie is The Next Chapter bedoeld?',
     answer: [
-      'Voor Vanguard-leden en voor sterke e-commerce ondernemers uit hun netwerk. Ondernemers die zelf aan het bouwen zijn en het jaar scherp willen beginnen.',
+      'Voor merkeigenaren, bureaus, AI-bouwers en freelancers binnen de e-commerce wereld. Geen starters, maar ondernemers die echt iets hebben gebouwd.',
+      'Je hoeft geen lid van Club Vanguard te zijn om erbij te zijn.',
     ],
   },
   {
     question: 'Wat kost een ticket?',
     answer: [
-      'Een ticket kost €117. De eerste 10 tickets zijn early bird en kosten €97.',
+      'Een ticket kost €117. De eerste 10 tickets zijn early bird en kosten €97. Voor leden van Club Vanguard is het event inbegrepen.',
       'Het diner na afloop is optioneel en valt daarbuiten.',
     ],
   },
@@ -218,31 +219,45 @@ export const nextChapterFaqs: FaqItem[] = [
     ],
   },
   {
-    question: 'Wie is de spreker?',
+    question: 'Wie zijn de sprekers?',
     answer: [
-      'Dat maken we binnenkort bekend. We halen in ieder geval één bijzondere spreker naar Vanguard, iemand die de meesten nog niet kennen.',
+      'Brent Bakker is de eerste spreker. Hij coacht ondernemers en leiders op eerlijkheid, eigenaarschap en uitvoering.',
+      'Het kan zijn dat er nog sprekers bij komen. Dat lees je dan op deze pagina.',
     ],
   },
   {
     question: 'Hoe ziet de dag eruit?',
     answer: [
-      'We beginnen om 12:00 en het programma loopt tot 17:30, met de sessie in de Floris V-zaal en ruim de tijd om te netwerken.',
+      'We beginnen om 12:00 en het programma loopt tot 17:30, met de sessie en ruim de tijd om te netwerken.',
       'Aansluitend is er van 18:00 tot 21:00 een diner op het kasteel voor wie wil.',
     ],
   },
   {
     question: 'Ik wil blijven dineren, hoe geef ik dat door?',
-    answer: ['Geef het door bij je aanmelding. Het diner is optioneel, begint om 18:00 en duurt tot ongeveer 21:00. We eten op het kasteel zelf.'],
+    answer: [
+      'Geef het door bij je aanmelding. Het diner is optioneel, begint om 18:00 en duurt tot ongeveer 21:00. Er zijn maximaal 30 plekken en wie zich het eerst aanmeldt, zit aan tafel.',
+      'Naar allergieën en dieetwensen vragen we op tijd. Er kan met vrijwel alles rekening worden gehouden.',
+    ],
   },
   {
     question: 'Hoe meld ik me aan?',
     answer: ['Via het intakeformulier, de knop "Claim je ticket" op deze pagina brengt je er direct naartoe. Geef daar ook door of je blijft dineren.'],
   },
   {
-    question: 'Kan ik iemand uitnodigen?',
+    question: 'Wil je graag met iemand meekomen?',
     answer: [
-      'Ja. Ken je een sterke ondernemer die een waardevolle toevoeging is aan de community? Stuur deze pagina door, dan meldt hij of zij zich aan via het intakeformulier. Elke gast telt mee binnen de vijftig plekken.',
+      'Geef het dan aan ons door bij je aanmelding. Elke gast telt mee binnen de vijftig plekken.',
     ],
+  },
+  {
+    question: 'Krijg ik beelden van de dag?',
+    answer: [
+      'Ja. We shooten de hele dag foto en video en stellen de content na afloop beschikbaar, zodat je die op je eigen socials kunt gebruiken.',
+    ],
+  },
+  {
+    question: 'Wat moet ik meenemen?',
+    answer: ['Niets. Alles is geregeld.'],
   },
   {
     question: 'Waar is het en hoe kom ik er?',
