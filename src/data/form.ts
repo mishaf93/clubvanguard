@@ -14,12 +14,12 @@ export const EVENT_WAITLIST_URL = EVENT_SIGNUP_URL;
 /** Aanmelding voor het Club Event van 21 november (Mariënwaerdt, Deep Dive). */
 export const NOV_EVENT_SIGNUP_URL = 'https://app.youform.com/forms/daez3pbd';
 
-/** Aanmelding voor het Vanguard Event van 23 januari 2027 (Kasteel Woerden): via het intakeformulier. */
-export const JAN_EVENT_SIGNUP_URL = YOUFORM_URL;
+/** Aanmelding voor het Vanguard Event van 23 januari 2027 (Kasteel Woerden): eigen Youform (hergebruikt van 21 november). */
+export const JAN_EVENT_SIGNUP_URL = 'https://app.youform.com/forms/daez3pbd';
 
 /**
  * Plek aanvragen voor een Club Dinner (4 plekken per editie).
  * Voorlopig het algemene intake-formulier; vervang door een apart
  * Youform-formulier "Dinner" zodra dat bestaat.
  */
-export const DINNER_SIGNUP_URL = YOUFORM_URL;
+export const DINNER_SIGNUP_URL = 'https://app.youform.com/forms/gza8ztgu';
