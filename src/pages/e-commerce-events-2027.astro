@@ -1,8 +1,9 @@
 ---
 /**
  * Vindbaarheidspagina (wave 2): "e-commerce events 2027", "ecommerce events", "webwinkel vakdagen 2027",
- * "emerce eday 2027", "shopping tomorrow 2027". Overzicht van vakevents met onze eigen agenda erbij.
+ * "emerce eday 2027", "shopping tomorrow 2027". Eén lijst op datum, per kwartaal, met onze eigen events ertussen.
  * Data staan in src/data/vakevents-2027.ts (alleen wat op de site van de organisator stond). Geen prijzen.
+ * Filter (kwartaal, regio) is progressive enhancement: zonder JavaScript staat alles er gewoon.
  */
 import Base from '../layouts/Base.astro';
 import RelatedPages from '../components/RelatedPages.astro';
@@ -13,10 +14,54 @@ import { faqSchema } from '../data/schema';
 import { agenda } from '../data/agenda';
 import { vakevents, nogNietBekend, formatRange, CHECKED } from '../data/vakevents-2027';
 
-const LAND = { NL: 'Nederland', BE: 'België', DE: 'Duitsland', ES: 'Spanje', GB: 'Verenigd Koninkrijk' };
-const nl = vakevents.filter((e) => e.country === 'NL');
-const europa = vakevents.filter((e) => e.country !== 'NL');
-const eigen = agenda.filter((a) => a.date.startsWith('2027')).sort((a, b) => a.date.localeCompare(b.date));
+const LAND = { NL: 'Nederland', BE: 'België', DE: 'Duitsland', ES: 'Spanje', GB: 'Verenigd Koninkrijk', SE: 'Zweden', CZ: 'Tsjechië' };
+const KWARTALEN = [
+  { q: 1, label: 'Q1', maanden: 'januari, februari en maart' },
+  { q: 2, label: 'Q2', maanden: 'april, mei en juni' },
+  { q: 3, label: 'Q3', maanden: 'juli, augustus en september' },
+  { q: 4, label: 'Q4', maanden: 'oktober, november en december' },
+];
+
+interface Row {
+  start: string;
+  date: string;
+  name: string;
+  meta: string;
+  what?: string;
+  visitors?: string;
+  url: string;
+  linkLabel: string;
+  regio: 'nl' | 'europa' | 'vanguard';
+  extern: boolean;
+}
+
+const rows: Row[] = [
+  ...vakevents.map((e): Row => ({
+    start: e.start,
+    date: formatRange(e.start, e.end),
+    name: `${e.name} 2027`,
+    meta: [e.venue, e.city === LAND[e.country] ? null : e.city, e.country === 'NL' ? null : LAND[e.country]].filter(Boolean).join(' · '),
+    what: e.what,
+    visitors: e.visitors,
+    url: e.url,
+    linkLabel: `Site van ${e.organizer}`,
+    regio: e.country === 'NL' ? 'nl' : 'europa',
+    extern: true,
+  })),
+  ...agenda.filter((a) => a.date.startsWith('2027')).map((a): Row => ({
+    start: a.date,
+    date: formatRange(a.date),
+    name: a.title,
+    meta: a.location,
+    url: a.detailUrl ?? '/join/',
+    linkLabel: 'Bekijk in onze agenda',
+    regio: 'vanguard',
+    extern: false,
+  })),
+].sort((a, b) => a.start.localeCompare(b.start));
+
+const kwartaalVan = (iso: string) => Math.ceil(Number(iso.slice(5, 7)) / 3);
+const groepen = KWARTALEN.map((k) => ({ ...k, rows: rows.filter((r) => kwartaalVan(r.start) === k.q) })).filter((g) => g.rows.length);
 
 const eventsLd = {
   '@context': 'https://schema.org',
@@ -40,7 +85,7 @@ const eventsLd = {
 ---
 <Base
   title="E-commerce events 2027: alle vakevents op een rij | Club Vanguard"
-  description="De e-commerce events van 2027 in Nederland en Europa op datum: Webwinkel Vakdagen (7 en 8 april), Emerce E-commerce Live!, Shopping Today, Emerce EDAY, Shoptalk Europe, K5 en DMEXCO, plus de club events van Club Vanguard."
+  description="De e-commerce events van 2027 in Nederland en Europa op datum en per kwartaal: Webwinkel Vakdagen (7 en 8 april), Emerce E-commerce Live!, Shopping Today, Emerce EDAY, Shoptalk Europe, K5 en DMEXCO, met bezoekersaantallen en de club events van Club Vanguard."
   image="/images/kasteel-woerden.jpg"
 >
   <Fragment slot="head">
@@ -53,39 +98,70 @@ const eventsLd = {
       <p class="eyebrow">Agenda 2027</p>
       <h1 class="seo-hero__title">E‑commerce events <em>in 2027.</em></h1>
       <p class="lead seo-hero__lead">
-        Alle vakevents voor e‑commerce-ondernemers in Nederland en Europa op datum, van de Webwinkel Vakdagen in
-        april tot Emerce EDAY in november. We houden deze lijst bij voor onze leden en zetten onze eigen club
-        events erbij.
+        Alle vakevents voor e‑commerce-ondernemers in Nederland en Europa op datum, per kwartaal. We houden deze
+        lijst bij voor onze leden en zetten onze eigen club events ertussen.
       </p>
     </div>
   </section>
 
   <section class="section section--ivory">
     <div class="container container--narrow">
-      <h2 class="section-title">E‑commerce events in Nederland.</h2>
-      <div class="events">
-        {nl.map((e) => (
-          <article class="event">
-            <p class="event__date">{formatRange(e.start, e.end)}</p>
-            <h3 class="event__name">{e.name} 2027</h3>
-            <p class="event__meta">{e.venue ? `${e.venue}, ${e.city}` : e.city} · {e.organizer}</p>
-            <p class="event__what">{e.what}</p>
-            <a class="event__link" href={e.url} target="_blank" rel="noopener">Naar de site van {e.organizer} →</a>
-          </article>
-        ))}
+      <div class="filter" data-filter hidden>
+        <div class="filter__group" role="group" aria-label="Kwartaal">
+          <button type="button" class="chip is-active" data-q="all" aria-pressed="true">Heel 2027</button>
+          {groepen.map((g) => <button type="button" class="chip" data-q={g.q} aria-pressed="false">{g.label}</button>)}
+        </div>
+        <div class="filter__group" role="group" aria-label="Regio">
+          <button type="button" class="chip is-active" data-regio="all" aria-pressed="true">Alles</button>
+          <button type="button" class="chip" data-regio="nl" aria-pressed="false">Nederland</button>
+          <button type="button" class="chip" data-regio="europa" aria-pressed="false">Europa</button>
+          <button type="button" class="chip" data-regio="vanguard" aria-pressed="false">Club Vanguard</button>
+        </div>
       </div>
 
-      <h3 class="sub-title">Datum voor 2027 nog niet bekend</h3>
-      <div class="events">
-        {nogNietBekend.map((e) => (
-          <article class="event">
-            <h3 class="event__name">{e.name}</h3>
-            <p class="event__meta">{e.organizer}</p>
-            <p class="event__what">{e.what}</p>
-            <a class="event__link" href={e.url} target="_blank" rel="noopener">Naar de site van {e.organizer} →</a>
-          </article>
-        ))}
+      {groepen.map((g) => (
+        <div class="kwartaal" data-kwartaal={g.q}>
+          <h2 class="kwartaal__title">{g.label} 2027 <span>{g.maanden}</span></h2>
+          <div class="events">
+            {g.rows.map((r) => (
+              <article class:list={['event', { 'event--ons': r.regio === 'vanguard' }]} data-regio={r.regio}>
+                <p class="event__date">{r.date}</p>
+                <div class="event__body">
+                  {r.regio === 'vanguard' && <p class="event__tag">Club Vanguard</p>}
+                  <h3 class="event__name">{r.name}</h3>
+                  <p class="event__meta">{r.meta}</p>
+                  {r.what && <p class="event__what">{r.what}</p>}
+                  {r.visitors && <p class="event__visitors">{r.visitors}</p>}
+                  <a class="event__link" href={r.url} target={r.extern ? '_blank' : undefined} rel={r.extern ? 'noopener' : undefined}>{r.linkLabel} →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="kwartaal__leeg" hidden>Geen events in deze selectie.</p>
+        </div>
+      ))}
+
+      <div class="kwartaal" data-onbekend>
+        <h2 class="kwartaal__title">Datum voor 2027 nog niet bekend</h2>
+        <div class="events">
+          {nogNietBekend.map((e) => (
+            <article class="event" data-regio="nl">
+              <p class="event__date">Volgt</p>
+              <div class="event__body">
+                <h3 class="event__name">{e.name}</h3>
+                <p class="event__meta">{e.organizer}</p>
+                <p class="event__what">{e.what}</p>
+                <a class="event__link" href={e.url} target="_blank" rel="noopener">Site van {e.organizer} →</a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
+
+      <p class="seo-text seo-text--small">
+        Data en bezoekersaantallen komen van de organisatoren en zijn voor het laatst gecontroleerd op {CHECKED}.
+        Kijk voor tickets en wijzigingen altijd op de site van het event zelf.
+      </p>
     </div>
   </section>
 
@@ -95,68 +171,96 @@ const eventsLd = {
       <p class="seo-text seo-text--dim">
         Naast de vakevents hebben we onze eigen agenda. We spreken elkaar dagelijks in de groepsapp en zien
         elkaar twaalf keer per jaar op een club event, een dinner of een activiteit. Eén keer per jaar reizen we
-        samen naar het buitenland. Dit staat er voor 2027 al vast.
+        samen naar het buitenland. Wat er voor 2027 al vaststaat, staat in de lijst hierboven.
       </p>
-      <div class="events events--navy">
-        {eigen.map((a) => (
-          <article class="event event--ons">
-            <p class="event__date">{formatRange(a.date)}</p>
-            <h3 class="event__name">{a.title}</h3>
-            <p class="event__meta">{a.location}</p>
-          </article>
-        ))}
-      </div>
       <p class="seo-text seo-text--dim">
         De actuele agenda met vrije plekken staat op <a href="/join/">de agendapagina</a>. Meekijken kan één keer
         als gast op een club event.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section--ivory">
-    <div class="container container--narrow">
-      <h2 class="section-title">E‑commerce events in Europa.</h2>
-      <div class="events">
-        {europa.map((e) => (
-          <article class="event">
-            <p class="event__date">{formatRange(e.start, e.end)}</p>
-            <h3 class="event__name">{e.name} 2027</h3>
-            <p class="event__meta">{[e.venue, e.city === LAND[e.country] ? null : e.city, LAND[e.country]].filter(Boolean).join(' · ')}</p>
-            <p class="event__what">{e.what}</p>
-            <a class="event__link" href={e.url} target="_blank" rel="noopener">Naar de site van {e.organizer} →</a>
-          </article>
-        ))}
-      </div>
-      <p class="seo-text seo-text--small">
-        Alle data komen van de sites van de organisatoren en zijn voor het laatst gecontroleerd op {CHECKED}.
-        Kijk voor tickets en wijzigingen altijd op de site van het event zelf.
       </p>
       <RelatedPages />
     </div>
   </section>
 
-  <Faq items={eventsFaqs} eyebrow="Veelgestelde vragen" title="Over e‑commerce events in 2027" />
+  <Faq items={eventsFaqs} eyebrow="Veelgestelde vragen" title="Over e‑commerce events in 2027" light />
   <ClosingCta />
 </Base>
 
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filter]');
+  if (root) {
+    root.hidden = false;
+    const state = { q: 'all', regio: 'all' };
+    const apply = () => {
+      document.querySelectorAll<HTMLElement>('[data-kwartaal]').forEach((k) => {
+        const inQ = state.q === 'all' || k.dataset.kwartaal === state.q;
+        let visible = 0;
+        k.querySelectorAll<HTMLElement>('.event').forEach((ev) => {
+          const show = state.regio === 'all' || ev.dataset.regio === state.regio;
+          ev.hidden = !show;
+          if (show) visible += 1;
+        });
+        // Bij "heel 2027" verbergen we lege kwartalen; bij één gekozen kwartaal tonen we dat het leeg is.
+        k.hidden = !inQ || (state.q === 'all' && visible === 0);
+        const leeg = k.querySelector<HTMLElement>('.kwartaal__leeg');
+        if (leeg) leeg.hidden = visible > 0;
+      });
+      const onbekend = document.querySelector<HTMLElement>('[data-onbekend]');
+      if (onbekend) onbekend.hidden = state.q !== 'all' || !['all', 'nl'].includes(state.regio);
+    };
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.q !== undefined ? 'q' : 'regio';
+        state[key] = (key === 'q' ? chip.dataset.q : chip.dataset.regio) ?? 'all';
+        chip.parentElement?.querySelectorAll<HTMLButtonElement>('.chip').forEach((c) => {
+          const on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        apply();
+      });
+    });
+  }
+</script>
+
 <style>
   .seo-hero { background: var(--navy-deep); }
-  .seo-hero__title { font-size: var(--text-display); line-height: 1.08; max-width: 18ch; }
+  .seo-hero__title { font-size: var(--text-display); line-height: 1.08; }
   .seo-hero__title em { font-style: italic; color: var(--brass-soft); }
   .seo-hero__lead { margin: 1.6rem 0 0; max-width: 60ch; }
-  .events { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
-  .event { background: #fff; border: 1px solid var(--line-ivory); border-radius: 6px; padding: 1.3rem 1.5rem; }
-  .event--ons { background: transparent; border-color: var(--brass); }
-  .event__date { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
-  .event__name { margin-top: 0.35rem; font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
-  .event--ons .event__name { color: var(--ivory); }
-  .event__meta { margin-top: 0.25rem; font-size: var(--text-sm); color: var(--ink-dim); }
-  .event--ons .event__meta { color: var(--ivory-dim); }
-  .event__what { margin-top: 0.6rem; color: var(--ink-dim); line-height: 1.6; font-size: var(--text-sm); max-width: 62ch; }
+  @media (min-width: 640px) { .seo-hero__title { white-space: nowrap; } }
+
+  .filter { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-bottom: 2.5rem; }
+  .filter[hidden] { display: none; }
+  .filter__group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip { font: inherit; font-size: 0.8rem; padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--line-ivory); background: transparent; color: var(--ink); cursor: pointer; }
+  .chip:hover { border-color: var(--ink-dim); }
+  .chip.is-active { background: var(--navy-deep); border-color: var(--navy-deep); color: var(--ivory); }
+  .chip:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  .kwartaal + .kwartaal { margin-top: 3rem; }
+  .kwartaal[hidden] { display: none; }
+  .kwartaal__title { font-family: var(--font-display); font-size: var(--text-xl, 1.6rem); color: var(--ink); }
+  .kwartaal__title span { display: block; margin-top: 0.3rem; font-family: var(--font-body, inherit); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); }
+  .kwartaal__leeg { margin-top: 1rem; color: var(--ink-dim); font-size: var(--text-sm); }
+  .events { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .event { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.25rem; background: #fff; border: 1px solid var(--line-ivory); border-radius: 6px; padding: 1.2rem 1.4rem; }
+  .event[hidden] { display: none; }
+  .event--ons { background: var(--navy-deep); border-color: var(--brass); }
+  .event__date { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); padding-top: 0.35rem; line-height: 1.5; }
+  .event__tag { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass-soft); margin-bottom: 0.3rem; }
+  .event__name { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .event__meta { margin-top: 0.2rem; font-size: var(--text-sm); color: var(--ink-dim); }
+  .event__what { margin-top: 0.55rem; color: var(--ink-dim); line-height: 1.6; font-size: var(--text-sm); max-width: 58ch; }
+  .event__visitors { margin-top: 0.45rem; font-size: 0.82rem; color: var(--ink); font-weight: 600; }
   .event__link { display: inline-block; margin-top: 0.6rem; font-size: 0.82rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .sub-title { margin-top: 3rem; font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .event--ons .event__name, .event--ons .event__link { color: var(--ivory); }
+  .event--ons .event__meta { color: var(--ivory-dim); }
   .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
   .seo-text--dim { color: var(--ivory-dim); }
-  .seo-text--small { font-size: var(--text-sm); margin-top: 2rem; }
+  .seo-text--small { font-size: var(--text-sm); margin-top: 2.5rem; }
   .seo-text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .event { grid-template-columns: 1fr; gap: 0.3rem; }
+    .event__date { padding-top: 0; }
+  }
 </style>

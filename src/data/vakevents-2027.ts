@@ -12,12 +12,75 @@ export interface VakEvent {
   end?: string; // ISO, bij meerdaagse events
   city: string;
   venue?: string;
-  country: 'NL' | 'BE' | 'DE' | 'ES' | 'GB';
+  country: 'NL' | 'BE' | 'DE' | 'ES' | 'GB' | 'SE' | 'CZ';
   what: string;
+  /** Bezoekers van de laatste editie, zoals de organisator of een vakbron het opgeeft. Alleen invullen met bron. */
+  visitors?: string;
   url: string;
 }
 
 export const vakevents: VakEvent[] = [
+  {
+    name: 'Emerce Update AI Agents',
+    organizer: 'Emerce',
+    start: '2027-02-11',
+    city: 'Amsterdam',
+    country: 'NL',
+    what: 'Eendaags event over AI-agents in marketing en e-commerce.',
+    url: 'https://www.emerce.nl/events',
+  },
+  {
+    name: 'EuroCIS',
+    organizer: 'Messe Düsseldorf',
+    start: '2027-02-16',
+    end: '2027-02-18',
+    city: 'Düsseldorf',
+    venue: 'Messe Düsseldorf',
+    country: 'DE',
+    what: 'Vakbeurs voor retailtechnologie, van kassa en betalen tot AI, retail media en omnichannel.',
+    url: 'https://www.eurocis-tradefair.com/',
+  },
+  {
+    name: 'Savant Retail Congress Amsterdam',
+    organizer: 'Savant Events',
+    start: '2027-03-03',
+    city: 'Amsterdam',
+    venue: 'Muziekgebouw',
+    country: 'NL',
+    what: 'Eendaags congres voor e-commerce- en retailbeslissers uit de Benelux.',
+    url: 'https://www.savant-events.com/',
+  },
+  {
+    name: 'D-Congress',
+    organizer: 'Svensk Handel',
+    start: '2027-03-10',
+    end: '2027-03-11',
+    city: 'Göteborg',
+    venue: 'Swedish Exhibition & Congress Centre',
+    country: 'SE',
+    what: 'Tweedaags e-commerce-event van de Zweedse handelsorganisatie, met expo.',
+    url: 'https://dcongress.com/',
+  },
+  {
+    name: 'Friends of Search',
+    organizer: 'DDMA',
+    start: '2027-03-11',
+    city: 'Amsterdam',
+    country: 'NL',
+    what: 'Vakcongres over SEO, SEA en zoeken met AI.',
+    visitors: 'Ruim 700 bezoekers in 2026',
+    url: 'https://friendsofsearch.com/',
+  },
+  {
+    name: 'European Seller Conference',
+    organizer: 'European Seller Conference',
+    start: '2027-04-07',
+    end: '2027-04-10',
+    city: 'Praag',
+    country: 'CZ',
+    what: 'Meerdaagse conferentie voor Amazon-verkopers in Europa.',
+    url: 'https://europeansellerconference.com/',
+  },
   {
     name: 'E-commerce Berlin Expo',
     organizer: 'E-commerce Berlin Expo',
@@ -27,6 +90,7 @@ export const vakevents: VakEvent[] = [
     venue: 'Messe Berlin',
     country: 'DE',
     what: 'B2B-beurs met standhouders en een conferentie over e-commerce.',
+    visitors: 'Ruim 14.000 bezoekers en 300 exposanten in 2026',
     url: 'https://ecommerceberlin.com/',
   },
   {
@@ -57,6 +121,7 @@ export const vakevents: VakEvent[] = [
     venue: 'Jaarbeurs',
     country: 'NL',
     what: 'Vakbeurs voor webwinkeliers, met standhouders en een sprekersprogramma.',
+    visitors: '12.702 bezoekers en ruim 290 exposanten in 2026',
     url: 'https://www.webwinkelvakdagen.nl/',
   },
   {
@@ -87,6 +152,7 @@ export const vakevents: VakEvent[] = [
     venue: 'World Trade Center',
     country: 'NL',
     what: 'Eendaags congres voor e-commerceprofessionals, op dezelfde dag als de Dutch Interactive Awards.',
+    visitors: 'Ruim 2.000 bezoekers volgens Emerce',
     url: 'https://www.emerce.nl/events',
   },
   {
@@ -97,6 +163,7 @@ export const vakevents: VakEvent[] = [
     venue: 'World Trade Center',
     country: 'NL',
     what: 'Eendaags congres over digitale marketing.',
+    visitors: 'Ruim 2.000 bezoekers per jaar volgens Emerce',
     url: 'https://www.emerce.nl/events',
   },
   {
@@ -108,6 +175,7 @@ export const vakevents: VakEvent[] = [
     venue: 'Estrel',
     country: 'DE',
     what: 'Tweedaags Duitstalig congres over e-commerce en retail, met expo.',
+    visitors: 'Ruim 5.000 bezoekers in 2026',
     url: 'https://www.k5.de/konferenz/',
   },
   {
@@ -119,6 +187,7 @@ export const vakevents: VakEvent[] = [
     venue: 'Koelnmesse',
     country: 'DE',
     what: 'Vakbeurs met conferentie over digitale marketing en technologie.',
+    visitors: '40.000 bezoekers en 700 exposanten in 2026',
     url: 'https://dmexco.com/',
   },
   {
@@ -130,6 +199,7 @@ export const vakevents: VakEvent[] = [
     venue: 'ExCeL London',
     country: 'GB',
     what: 'Vakbeurs met standhouders en een conferentie over e-commerce.',
+    visitors: 'Ruim 10.000 bezoekers volgens de organisator',
     url: 'https://www.ecommerceexpo.co.uk/',
   },
   {
@@ -150,9 +220,12 @@ export const vakevents: VakEvent[] = [
     venue: 'Kromhouthal',
     country: 'NL',
     what: 'Eendaags congres over digital, marketing en e-commerce, op dezelfde dag als Website van het Jaar.',
+    visitors: 'Ruim 2.000 bezoekers volgens Emerce',
     url: 'https://www.emerce.nl/solutions/products/emerce-eday',
   },
 ];
+
+vakevents.sort((a, b) => a.start.localeCompare(b.start));
 
 /** Events waarvan de datum voor 2027 op CHECKED nog niet bekend was. */
 export const nogNietBekend = [
@@ -165,7 +238,7 @@ export const nogNietBekend = [
   {
     name: 'NXT Commerce Summit',
     organizer: 'Ask Phill',
-    what: 'Eendaags congres voor D2C- en commercemerken. De editie van 2026 was op 5 november in Amsterdam.',
+    what: 'Eendaags congres voor D2C- en commercemerken. De editie van 2026 was op 5 november in Amsterdam, met volgens de organisator ruim 700 deelnemers.',
     url: 'https://www.nxtcommercesummit.com/',
   },
 ];
