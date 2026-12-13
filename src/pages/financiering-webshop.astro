@@ -1,0 +1,119 @@
+---
+/**
+ * Vindbaarheidspagina (wave 5): "investeerder zoeken", "durfkapitaal", "voorraadfinanciering", "financiering webshop".
+ * Vormen en feiten in src/data/financiering.ts, alleen officiële bronnen. Geen financieel advies, geen rentes.
+ */
+import Base from '../layouts/Base.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import Faq from '../components/Faq.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { financieringFaqs } from '../data/faq-seo';
+import { faqSchema } from '../data/schema';
+import { vormen, CHECKED } from '../data/financiering';
+---
+<Base
+  title="Financiering voor je webshop: voorraad, lening of investeerder | Club Vanguard"
+  description="Financiering voor je webshop of e-commerce-merk op een rij: banklening, rekening-courant, BMKB, Qredits, voorschot op omzet, crowdfunding, business angels, durfkapitaal en factoring. Met de feiten van KVK, RVO en de AFM."
+  image="/images/maurick-zaal.jpg"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(financieringFaqs))} />
+  </Fragment>
+
+  <section class="section seo-hero">
+    <div class="container container--narrow">
+      <p class="eyebrow">Financiering</p>
+      <h1 class="seo-hero__title">Financiering voor <em>je webshop.</em></h1>
+      <p class="lead seo-hero__lead">
+        Voorraad inkopen voordat je verkoopt, een nieuw kanaal openen of een investeerder aan boord halen: groeien
+        kost geld. Hier staan de vormen van financiering op een rij, met de feiten van KVK, RVO en de AFM. Bij
+        Club Vanguard spar je erover met ondernemers die voor dezelfde keuzes staan.
+      </p>
+      <a href="/aanvragen/" class="btn btn--solid">Start je aanvraag</a>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container split">
+      <div class="split__content">
+        <h2 class="section-title">Waarom geld in e‑commerce anders werkt.</h2>
+        <p class="seo-text">
+          Je betaalt je voorraad vaak maanden voordat je hem verkoopt. Voor de feestdagen koop je meer in dan in de
+          rest van het jaar, en marketplaces betalen je in termijnen uit. Groei je hard, dan zit je geld dus vaak
+          in je magazijn en niet op je rekening.
+        </p>
+        <p class="seo-text">
+          Daarom kijk je niet alleen naar hoeveel je nodig hebt, maar ook naar wanneer en hoe lang. Een seizoenspiek
+          vraagt om iets anders dan een nieuwe productlijn of een eerste stap naar retail.
+        </p>
+      </div>
+      <img src="/images/maurick-zaal.jpg" alt="Leden van Club Vanguard in gesprek tijdens een club event op Kasteel Maurick" class="site-photo split__photo" width="600" height="450" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2 class="section-title">De vormen op een rij.</h2>
+      <div class="cards">
+        {vormen.map((v) => (
+          <article class="card">
+            <h3 class="card__name">{v.name}</h3>
+            <p class="card__what">{v.what}</p>
+            <p class="card__fit"><span>Wanneer</span> {v.fit}</p>
+            <a class="card__src" href={v.source.url} target="_blank" rel="noopener">Bron: {v.source.label} →</a>
+          </article>
+        ))}
+      </div>
+      <p class="seo-text seo-text--dim seo-text--small">
+        Gecontroleerd op {CHECKED}. Voorwaarden en bedragen veranderen, kijk altijd bij de bron en laat je adviseren
+        door je accountant of een financieringsadviseur.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container split split--reverse">
+      <img src="/images/marketplaces-salentein-diner.jpg" alt="Leden van Club Vanguard aan een lange tafel tijdens het diner op Landgoed Salentein" class="site-photo split__photo" width="600" height="450" loading="lazy" />
+      <div class="split__content">
+        <h2 class="section-title">Spar erover voordat je tekent.</h2>
+        <p class="seo-text">
+          Welke vorm past bij jouw groei, wat vraagt een investeerder echt, en wat zeg je tegen je bank? Bij Club
+          Vanguard bespreek je dat in een besloten kring van e‑commerce-ondernemers die je kent, en via ons netwerk
+          vind je vaak de juiste adviseur.
+        </p>
+        <p class="seo-text">
+          Lid worden begint met een aanvraag, daarna bellen we een halfuur over wat je bouwt en wat je zoekt.
+        </p>
+        <RelatedPages />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={financieringFaqs} eyebrow="Veelgestelde vragen" title="Over financiering voor je webshop" />
+  <ClosingCta />
+</Base>
+
+<style>
+  .seo-hero { background: var(--navy-deep); }
+  .seo-hero__title { font-size: var(--text-display); line-height: 1.08; max-width: 18ch; }
+  .seo-hero__title em { font-style: italic; color: var(--brass-soft); }
+  .seo-hero__lead { margin: 1.6rem 0 2.2rem; max-width: 60ch; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .split--reverse .split__content { order: 1; }
+  .split__photo { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line-ivory); object-fit: cover; aspect-ratio: 4 / 3; }
+  .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
+  .seo-text--dim { color: var(--ivory-dim); }
+  .seo-text--small { font-size: var(--text-sm); margin-top: 2rem; }
+  .cards { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .card { background: var(--ivory); border-radius: 6px; padding: 1.3rem 1.4rem; display: flex; flex-direction: column; }
+  .card__name { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .card__what { margin-top: 0.6rem; color: var(--ink-dim); font-size: var(--text-sm); line-height: 1.6; }
+  .card__fit { margin-top: 0.7rem; color: var(--ink); font-size: var(--text-sm); line-height: 1.55; }
+  .card__fit span { display: block; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.15rem; }
+  .card__src { margin-top: auto; padding-top: 0.9rem; font-size: 0.8rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; }
+    .split--reverse .split__content { order: 0; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>

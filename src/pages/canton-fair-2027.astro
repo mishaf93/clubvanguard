@@ -1,0 +1,148 @@
+---
+/**
+ * Vindbaarheidspagina (wave 5): "canton fair", "canton fair 2027", "inkopen in china", "private label".
+ * Feiten van cantonfair.org.cn (data 141e editie, fases, registratie) en NederlandWereldwijd (visum).
+ * Club-feit al op de site: Canton Fair meet-ups, foto van leden in Guangzhou.
+ */
+import Base from '../layouts/Base.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import Faq from '../components/Faq.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { cantonFaqs } from '../data/faq-seo';
+import { faqSchema } from '../data/schema';
+
+const fases = [
+  { nr: 'Fase 1', date: '15 t/m 19 april 2027', what: 'Elektronica, huishoudelijke apparaten, verlichting, machines, voertuigen en onderdelen, fietsen, nieuwe energie, hardware en gereedschap.' },
+  { nr: 'Fase 2', date: '23 t/m 27 april 2027', what: 'Keuken- en tafelgerei, huishoudartikelen, woondecoratie, tuin, feestartikelen, cadeaus, klokken en optiek, bouw- en badkamermaterialen en meubels.' },
+  { nr: 'Fase 3', date: '1 t/m 5 mei 2027', what: 'Speelgoed, baby-, kinder- en zwangerschapsproducten, mode, schoenen, tassen, textiel, kantoorartikelen, gezondheid, persoonlijke verzorging, sport en recreatie, voeding en dierenproducten.' },
+];
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BusinessEvent',
+  name: 'Canton Fair 2027 (141e China Import and Export Fair)',
+  startDate: '2027-04-15',
+  endDate: '2027-05-05',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: 'China Import and Export Fair Complex', address: { '@type': 'PostalAddress', addressLocality: 'Guangzhou', addressCountry: 'CN' } },
+  organizer: { '@type': 'Organization', name: 'China Foreign Trade Centre', url: 'https://www.cantonfair.org.cn/en-US' },
+};
+---
+<Base
+  title="Canton Fair 2027: data, fases en tips voor e-commerce-merken | Club Vanguard"
+  description="De Canton Fair 2027 in Guangzhou: de drie fases (15 april t/m 5 mei), welke producten per fase, registratie als koper en visumvrij reizen. Met Club Vanguard, de club voor e-commerce-ondernemers die er samen naartoe gaan."
+  image="/images/canton-fair-diner.jpg"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(eventLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(cantonFaqs))} />
+  </Fragment>
+
+  <section class="section seo-hero">
+    <div class="container container--narrow">
+      <p class="eyebrow">Inkoop in China</p>
+      <h1 class="seo-hero__title">Canton Fair 2027, <em>met ondernemers die gaan.</em></h1>
+      <p class="lead seo-hero__lead">
+        De Canton Fair in Guangzhou is de plek waar merkeigenaren hun fabrikanten spreken, monsters bekijken en
+        nieuwe producten vinden. In het najaar van 2026 kwamen er volgens de organisator ruim 350.000 buitenlandse
+        kopers op ruim 32.000 exposanten af. Leden van Club Vanguard gaan er samen naartoe.
+      </p>
+      <a href="/aanvragen/" class="btn btn--solid">Start je aanvraag</a>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container container--narrow">
+      <h2 class="section-title">De drie fases van het voorjaar.</h2>
+      <p class="seo-text">
+        De 141e Canton Fair is in het China Import and Export Fair Complex in Pazhou, Guangzhou. Elke fase heeft zijn
+        eigen productgroepen, dus kies de fase die bij jouw assortiment past.
+      </p>
+      <div class="fases">
+        {fases.map((f) => (
+          <article class="fase">
+            <p class="fase__nr">{f.nr}</p>
+            <h3 class="fase__date">{f.date}</h3>
+            <p class="fase__what">{f.what}</p>
+          </article>
+        ))}
+      </div>
+      <p class="seo-text seo-text--small">
+        De data van de najaarseditie 2027 zijn nog niet bekend. In 2026 liep die van 15 oktober tot 4 november, ook
+        in drie fases. Bron: <a href="https://www.cantonfair.org.cn/en-US" target="_blank" rel="noopener">cantonfair.org.cn</a>,
+        gecontroleerd op 13 december 2026. Ook in onze lijst met <a href="/e-commerce-events-2027/">e‑commerce events 2027</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__content">
+        <h2 class="section-title">Praktisch.</h2>
+        <ul class="list list--navy">
+          <li><strong>Registratie.</strong> Je registreert je vooraf online als koper en haalt je badge op met je paspoort, op het beurscomplex, op het vliegveld of bij een aangewezen hotel. De beurs meldt dat de badge gratis is.</li>
+          <li><strong>Visum.</strong> Volgens NederlandWereldwijd kunnen Nederlanders tot en met 31 december 2028 zonder visum naar China voor een zakelijk bezoek van maximaal 30 dagen.</li>
+          <li><strong>Voorbereiden.</strong> Op het online platform van de Canton Fair zoek je het hele jaar door exposanten en producten, en stuur je ze vooraf al een bericht.</li>
+          <li><strong>Afspraken over je product.</strong> Spreek met je fabrikant af wie zorgt voor CE-markering, testrapporten en de documenten die je in de EU nodig hebt.</li>
+        </ul>
+      </div>
+      <img src="/images/canton-fair-diner.jpg" alt="Leden van Club Vanguard aan tafel in Guangzhou tijdens de Canton Fair" class="site-photo split__photo split__photo--tall" width="450" height="600" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container container--narrow">
+      <h2 class="section-title">Samen naar de beurs.</h2>
+      <p class="seo-text">
+        Een fabrikant vinden die levert wat hij belooft, is voor een eigen merk een van de belangrijkste keuzes. Op
+        de Canton Fair spreken leden van Club Vanguard met elkaar af, delen ze ervaringen met leveranciers en zitten
+        ze ’s avonds samen aan tafel. Thuis loopt het gesprek door in de groepsapp.
+      </p>
+      <p class="seo-text">
+        Lid worden begint met een aanvraag, daarna bellen we een halfuur over wat je bouwt en wat je zoekt.
+      </p>
+      <RelatedPages />
+    </div>
+  </section>
+
+  <Faq items={cantonFaqs} eyebrow="Veelgestelde vragen" title="Over de Canton Fair" />
+  <ClosingCta />
+</Base>
+
+<style>
+  .seo-hero { background: var(--navy-deep); }
+  .seo-hero__title { font-size: var(--text-display); line-height: 1.08; max-width: 18ch; }
+  .seo-hero__title em { font-style: italic; color: var(--brass-soft); }
+  .seo-hero__lead { margin: 1.6rem 0 2.2rem; max-width: 60ch; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .split--reverse .split__content { order: 1; }
+  .split__photo { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line-ivory); object-fit: cover; aspect-ratio: 4 / 3; }
+  .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
+  .seo-text--dim { color: var(--ivory-dim); }
+  .seo-text--small { font-size: var(--text-sm); margin-top: 2rem; }
+  .cards { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .card { background: var(--ivory); border-radius: 6px; padding: 1.3rem 1.4rem; display: flex; flex-direction: column; }
+  .card__name { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .card__what { margin-top: 0.6rem; color: var(--ink-dim); font-size: var(--text-sm); line-height: 1.6; }
+  .card__fit { margin-top: 0.7rem; color: var(--ink); font-size: var(--text-sm); line-height: 1.55; }
+  .card__fit span { display: block; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.15rem; }
+  .card__src { margin-top: auto; padding-top: 0.9rem; font-size: 0.8rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; }
+    .split--reverse .split__content { order: 0; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+<style>
+  .seo-text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .fases { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .fase { background: #fff; border: 1px solid var(--line-ivory); border-radius: 6px; padding: 1.3rem 1.4rem; }
+  .fase__nr { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
+  .fase__date { margin-top: 0.3rem; font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .fase__what { margin-top: 0.6rem; color: var(--ink-dim); font-size: var(--text-sm); line-height: 1.6; }
+  .list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1rem; max-width: 58ch; }
+  .list li { font-size: var(--text-sm); line-height: 1.65; color: var(--ivory-dim); }
+  .list strong { color: var(--ivory); }
+  .split__photo--tall { aspect-ratio: 3 / 4; max-width: 420px; justify-self: center; }
+  @media (max-width: 760px) { .fases { grid-template-columns: 1fr; } }
+</style>

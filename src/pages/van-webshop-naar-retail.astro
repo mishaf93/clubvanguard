@@ -1,0 +1,149 @@
+---
+/**
+ * Vindbaarheidspagina (wave 5): "omnichannel", "retail media", "van webshop naar winkel", "verkopen aan retailers".
+ * Feiten: GS1 (GTIN, bol/Amazon alleen GS1-codes), Jumbo (orders via EDI), IAB Europe (retail media),
+ * retail-media-netwerken van bol, AH, Jumbo en A.S. Watson. Misha-feit: steeds meer leden gaan naar retail.
+ */
+import Base from '../layouts/Base.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import Faq from '../components/Faq.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { retailFaqs } from '../data/faq-seo';
+import { faqSchema } from '../data/schema';
+
+const eisen = [
+  { t: 'Een GTIN per variant', d: 'De EAN heet tegenwoordig GTIN en komt van GS1. Elke kleur of maat krijgt een eigen code. Volgens GS1 accepteren bol en Amazon alleen artikelen met een GS1-code, en winkelketens werken er ook mee.', src: 'https://www.gs1.nl/producten-services/digital-identity/gtinbarcode/' },
+  { t: 'EDI voor orders en facturen', d: 'Met EDI wissel je orders, verzendberichten en facturen digitaal uit. Jumbo verwacht bijvoorbeeld dat leveranciers orders via EDI ontvangen.', src: 'https://www.jumbo.com/supplier/edi' },
+  { t: 'Productdata die klopt', d: 'Afmetingen, gewicht, verpakkingseenheden en productinformatie. Een retailer zet je product in zijn eigen systemen en op zijn eigen site.' },
+  { t: 'Logistiek op afspraak', d: 'Levertijden, pallets en etiketten volgens de eisen van de retailer, en voorraad die er is als de inkoper bestelt.' },
+  { t: 'Een verpakking voor het schap', d: 'In de winkel moet je product in een paar seconden duidelijk zijn, zonder productpagina erbij.' },
+];
+
+const media = [
+  { n: 'bol', d: 'bol Retail Media, met sponsored products, display en Branded Shelves.', url: 'https://retailmedia.bol.com/en/' },
+  { n: 'Albert Heijn', d: 'AH Media Services, voor adverteren in en rond Albert Heijn.', url: 'https://www.ah.nl/mediaservices' },
+  { n: 'Jumbo', d: 'Jumbo Retail Media, via jumbo.com, de app, nieuwsbrieven en schermen in de winkel.', url: 'https://adverteren.jumbo.com/' },
+  { n: 'A.S. Watson', d: 'OptimO, het retail-media-platform van onder meer Kruidvat.', url: 'https://optimo.aswatson.com/' },
+];
+---
+<Base
+  title="Van webshop naar retail: omnichannel en retail media voor e-commerce-merken | Club Vanguard"
+  description="Van webshop en marketplace naar de winkel: wat retailers vragen (GTIN, EDI, productdata, logistiek), wat omnichannel en retail media zijn, en welke Nederlandse retailers retail media aanbieden. Met Club Vanguard, de club voor merkeigenaren."
+  image="/images/event-vught-42.jpg"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(retailFaqs))} />
+  </Fragment>
+
+  <section class="section seo-hero">
+    <div class="container container--narrow">
+      <p class="eyebrow">Omnichannel</p>
+      <h1 class="seo-hero__title">Van webshop <em>naar de winkel.</em></h1>
+      <p class="lead seo-hero__lead">
+        Steeds meer merkeigenaren in Club Vanguard verkopen naast hun webshop en marketplaces ook via winkelketens en
+        retailplatformen. Je klant koopt waar hij wil, en je merk is overal hetzelfde. Dat is omnichannel.
+      </p>
+      <a href="/aanvragen/" class="btn btn--solid">Start je aanvraag</a>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container container--narrow">
+      <h2 class="section-title">Wat een retailer van je vraagt.</h2>
+      <p class="seo-text">
+        Online regel je veel zelf. Een winkelketen werkt met vaste processen, en als leverancier pas jij je daarop aan.
+      </p>
+      <div class="eisen">
+        {eisen.map((e) => (
+          <article class="eis">
+            <h3 class="eis__t">{e.t}</h3>
+            <p class="eis__d">{e.d}</p>
+            {e.src && <a class="eis__src" href={e.src} target="_blank" rel="noopener">Bron →</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2 class="section-title">Retail media.</h2>
+      <p class="seo-text seo-text--dim">
+        Retailers verkopen steeds vaker advertentieruimte aan de merken in hun assortiment: op hun site, in hun app,
+        in nieuwsbrieven en op schermen in de winkel, op basis van de data van hun eigen klanten. IAB Europe noemt dat
+        een retail-medianetwerk. In Nederland bieden onder meer deze retailers het aan.
+      </p>
+      <div class="media">
+        {media.map((m) => (
+          <a class="medium" href={m.url} target="_blank" rel="noopener">
+            <span class="medium__n">{m.n}</span>
+            <span class="medium__d">{m.d}</span>
+          </a>
+        ))}
+      </div>
+      <p class="seo-text seo-text--dim seo-text--small">
+        Verkoop je al via marketplaces? Bekijk dan ook <a href="/marketplaces-nederland/">de marketplaces in Nederland op een rij</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container split split--reverse">
+      <img src="/images/event-vught-42.jpg" alt="Leden van Club Vanguard aan tafel tijdens het club event op Kasteel Maurick" class="site-photo split__photo" width="600" height="450" loading="lazy" />
+      <div class="split__content">
+        <h2 class="section-title">Wie het al gedaan heeft, vertelt hoe het ging.</h2>
+        <p class="seo-text">
+          Er zitten leden aan tafel die de stap al hebben gezet, via retailplatformen als Kaufland, MediaMarkt en
+          Decathlon of direct bij winkelketens. Hoe kom je bij een inkoper binnen, wat doe je met je prijs online als je
+          in de winkel ligt, en hoe verdeel je je voorraad? Dat delen ze, en vaak ook hun netwerk.
+        </p>
+        <p class="seo-text">
+          Lid worden begint met een aanvraag, daarna bellen we een halfuur over wat je bouwt en wat je zoekt.
+        </p>
+        <RelatedPages />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={retailFaqs} eyebrow="Veelgestelde vragen" title="Over omnichannel en retail" />
+  <ClosingCta />
+</Base>
+
+<style>
+  .seo-hero { background: var(--navy-deep); }
+  .seo-hero__title { font-size: var(--text-display); line-height: 1.08; max-width: 18ch; }
+  .seo-hero__title em { font-style: italic; color: var(--brass-soft); }
+  .seo-hero__lead { margin: 1.6rem 0 2.2rem; max-width: 60ch; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .split--reverse .split__content { order: 1; }
+  .split__photo { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line-ivory); object-fit: cover; aspect-ratio: 4 / 3; }
+  .seo-text { margin-top: 1.4rem; color: var(--ink-dim); line-height: 1.7; font-size: var(--text-base); max-width: 58ch; }
+  .seo-text--dim { color: var(--ivory-dim); }
+  .seo-text--small { font-size: var(--text-sm); margin-top: 2rem; }
+  .cards { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .card { background: var(--ivory); border-radius: 6px; padding: 1.3rem 1.4rem; display: flex; flex-direction: column; }
+  .card__name { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .card__what { margin-top: 0.6rem; color: var(--ink-dim); font-size: var(--text-sm); line-height: 1.6; }
+  .card__fit { margin-top: 0.7rem; color: var(--ink); font-size: var(--text-sm); line-height: 1.55; }
+  .card__fit span { display: block; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.15rem; }
+  .card__src { margin-top: auto; padding-top: 0.9rem; font-size: 0.8rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; }
+    .split--reverse .split__content { order: 0; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+<style>
+  .seo-text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .eisen { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .eis { background: #fff; border: 1px solid var(--line-ivory); border-radius: 6px; padding: 1.2rem 1.4rem; }
+  .eis__t { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+  .eis__d { margin-top: 0.45rem; color: var(--ink-dim); font-size: var(--text-sm); line-height: 1.6; max-width: 62ch; }
+  .eis__src { display: inline-block; margin-top: 0.5rem; font-size: 0.8rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .media { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .medium { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.2rem 1.4rem; border: 1px solid var(--line-navy); border-radius: 6px; text-decoration: none; }
+  .medium:hover { border-color: var(--brass); }
+  .medium__n { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ivory); }
+  .medium__d { color: var(--ivory-dim); font-size: var(--text-sm); line-height: 1.55; }
+  @media (max-width: 760px) { .media { grid-template-columns: 1fr; } }
+</style>

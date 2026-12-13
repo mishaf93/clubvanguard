@@ -389,3 +389,103 @@ export const jongFaqs: FaqItem[] = [
     ],
   },
 ];
+
+export const financieringFaqs: FaqItem[] = [
+  {
+    question: 'Hoe financier ik voorraad voor mijn webshop?',
+    answer: [
+      'KVK noemt het rekening-courantkrediet geschikt voor inkooppieken en voorraadfinanciering. Daarnaast kun je denken aan een voorschot op je omzet, een lening bij Qredits of een banklening met BMKB-borgstelling als je te weinig onderpand hebt.',
+    ],
+  },
+  {
+    question: 'Hoe vind ik een investeerder voor mijn webshop?',
+    answer: [
+      'Via je eigen netwerk, business angels, participatiemaatschappijen, een regionale ontwikkelingsmaatschappij (ROM) of crowdfunding. Een investeerder vraagt meestal aandelen terug, en daarmee zeggenschap en een deel van de winst.',
+      'Bij Club Vanguard spar je erover met ondernemers die voor dezelfde keuze staan.',
+    ],
+  },
+  {
+    question: 'Wat is durfkapitaal?',
+    answer: [
+      'Geld dat een investeerder in je bedrijf steekt in ruil voor aandelen. Je betaalt het niet terug zoals een lening; de investeerder verdient eraan als hij zijn aandelen later met winst verkoopt.',
+    ],
+  },
+  {
+    question: 'Wat is de BMKB?',
+    answer: [
+      'De Borgstellingsregeling MKB van de overheid. Heb je te weinig onderpand, dan staat de overheid voor een deel garant voor je lening. Je vraagt het aan via je bank of financier. Het krediet is maximaal €1,5 miljoen en de regeling loopt tot 1 juli 2027.',
+    ],
+  },
+  {
+    question: 'Mag ik geld ophalen bij mijn klanten of community?',
+    answer: [
+      'Dat kan via een crowdfundingplatform met een AFM-vergunning. Wil je zelf aandelen of obligaties aanbieden aan het publiek, dan gelden de regels van de AFM, zoals de vrijstelling tot €12 miljoen per twaalf maanden met een verplicht informatiedocument. Vraag dit altijd eerst na bij de AFM of een adviseur.',
+    ],
+  },
+];
+
+export const cantonFaqs: FaqItem[] = [
+  {
+    question: 'Wanneer is de Canton Fair 2027?',
+    answer: [
+      'De 141e Canton Fair is in het voorjaar van 2027 in drie fases: van 15 tot en met 19 april, van 23 tot en met 27 april en van 1 tot en met 5 mei. De data van de najaarseditie zijn nog niet bekend; in 2026 liep die van 15 oktober tot 4 november.',
+    ],
+  },
+  {
+    question: 'Welke fase van de Canton Fair past bij mijn producten?',
+    answer: [
+      'Fase 1 gaat over elektronica, huishoudelijke apparaten, verlichting en gereedschap. Fase 2 over keuken, huishouden, woondecoratie, tuin, cadeaus en meubels. Fase 3 over speelgoed, baby- en kinderproducten, mode, schoenen, tassen, textiel, gezondheid, persoonlijke verzorging, sport en dierenproducten.',
+    ],
+  },
+  {
+    question: 'Heb ik een visum nodig voor de Canton Fair?',
+    answer: [
+      'Volgens NederlandWereldwijd kunnen Nederlanders tot en met 31 december 2028 zonder visum naar China voor een zakelijk bezoek van maximaal 30 dagen, met een retour- of doorreisticket. Check voor vertrek altijd het actuele reisadvies.',
+    ],
+  },
+  {
+    question: 'Hoe registreer ik me als koper voor de Canton Fair?',
+    answer: [
+      'Je registreert je vooraf online als koper en haalt je badge op met je paspoort, op het beurscomplex, op het vliegveld of bij een aangewezen hotel. De beurs meldt dat de kopersbadge gratis is en dat ze geen derden heeft gemachtigd om badges te regelen.',
+    ],
+  },
+  {
+    question: 'Gaat Club Vanguard naar de Canton Fair?',
+    answer: [
+      'Ja. Leden gaan naar de Canton Fair en spreken daar met elkaar af. Je deelt ervaringen met leveranciers en ’s avonds zit je samen aan tafel.',
+    ],
+  },
+];
+
+export const retailFaqs: FaqItem[] = [
+  {
+    question: 'Wat is omnichannel?',
+    answer: [
+      'Je verkoopt via meerdere kanalen, zoals je webshop, marketplaces en winkels, en je klant krijgt overal dezelfde ervaring van je merk. Prijs, voorraad, service en uitstraling sluiten op elkaar aan.',
+    ],
+  },
+  {
+    question: 'Wat is retail media?',
+    answer: [
+      'Advertentieruimte die een retailer of marketplace aan merken aanbiedt, online en in de winkel, gebaseerd op de data van zijn eigen klanten. In Nederland bieden onder meer bol, Albert Heijn, Jumbo en A.S. Watson, het bedrijf achter Kruidvat, retail media aan.',
+    ],
+  },
+  {
+    question: 'Heb ik een EAN-code nodig om in de winkel te verkopen?',
+    answer: [
+      'Ja. De EAN heet tegenwoordig GTIN en komt van GS1. Elke variant van je product krijgt een eigen code. Volgens GS1 accepteren partijen als bol en Amazon alleen artikelen met een GS1-code, en ook winkelketens werken ermee.',
+    ],
+  },
+  {
+    question: 'Wat is EDI en heb ik het nodig?',
+    answer: [
+      'Met EDI wissel je orders, verzendberichten en facturen digitaal uit met je handelspartners. Veel retailers vragen het van hun leveranciers; Jumbo bijvoorbeeld verwacht dat leveranciers orders via EDI ontvangen.',
+    ],
+  },
+  {
+    question: 'Helpt Club Vanguard bij de stap naar retail?',
+    answer: [
+      'Er zitten leden aan tafel die die stap al hebben gezet, via retailplatformen als Kaufland, MediaMarkt en Decathlon of direct bij winkelketens. Ze delen hun ervaring en hun netwerk.',
+    ],
+  },
+];

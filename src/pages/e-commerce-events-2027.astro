@@ -18,7 +18,7 @@ import { jaarplanning2027 } from '../data/jaarplanning-2027';
 const MAAND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const pad = (n: number) => String(n).padStart(2, '0');
 
-const LAND = { NL: 'Nederland', BE: 'België', DE: 'Duitsland', ES: 'Spanje', GB: 'Verenigd Koninkrijk', SE: 'Zweden', CZ: 'Tsjechië' };
+const LAND = { NL: 'Nederland', BE: 'België', DE: 'Duitsland', ES: 'Spanje', GB: 'Verenigd Koninkrijk', SE: 'Zweden', CZ: 'Tsjechië', CN: 'China' };
 const KWARTALEN = [
   { q: 1, label: 'Q1', maanden: 'januari, februari en maart' },
   { q: 2, label: 'Q2', maanden: 'april, mei en juni' },
@@ -48,9 +48,9 @@ const rows: Row[] = [
     what: e.what,
     visitors: e.visitors,
     url: e.url,
-    linkLabel: `Site van ${e.organizer}`,
+    linkLabel: e.url.startsWith('/') ? 'Lees onze gids' : `Site van ${e.organizer}`,
     regio: e.country === 'NL' ? 'nl' : 'europa',
-    extern: true,
+    extern: !e.url.startsWith('/'),
   })),
   ...agenda.filter((a) => a.date.startsWith('2027')).map((a): Row => ({
     start: a.date,
@@ -130,7 +130,7 @@ const eventsLd = {
         <div class="filter__group" role="group" aria-label="Regio">
           <button type="button" class="chip is-active" data-regio="all" aria-pressed="true">Alles</button>
           <button type="button" class="chip" data-regio="nl" aria-pressed="false">Nederland</button>
-          <button type="button" class="chip" data-regio="europa" aria-pressed="false">Europa</button>
+          <button type="button" class="chip" data-regio="europa" aria-pressed="false">Buitenland</button>
           <button type="button" class="chip" data-regio="vanguard" aria-pressed="false">Club Vanguard</button>
         </div>
       </div>

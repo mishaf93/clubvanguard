@@ -12,7 +12,7 @@ export interface VakEvent {
   end?: string; // ISO, bij meerdaagse events
   city: string;
   venue?: string;
-  country: 'NL' | 'BE' | 'DE' | 'ES' | 'GB' | 'SE' | 'CZ';
+  country: 'NL' | 'BE' | 'DE' | 'ES' | 'GB' | 'SE' | 'CZ' | 'CN';
   what: string;
   /** Bezoekers van de laatste editie, zoals de organisator of een vakbron het opgeeft. Alleen invullen met bron. */
   visitors?: string;
@@ -20,6 +20,18 @@ export interface VakEvent {
 }
 
 export const vakevents: VakEvent[] = [
+  {
+    name: 'Canton Fair (141e editie)',
+    organizer: 'China Foreign Trade Centre',
+    start: '2027-04-15',
+    end: '2027-05-05',
+    city: 'Guangzhou',
+    venue: 'China Import and Export Fair Complex',
+    country: 'CN',
+    what: 'De grote inkoopbeurs van China, in drie fases: 15 t/m 19 april, 23 t/m 27 april en 1 t/m 5 mei. Leden van Club Vanguard gaan er samen naartoe.',
+    visitors: 'Ruim 350.000 buitenlandse kopers in het najaar van 2026, volgens de organisator',
+    url: '/canton-fair-2027/',
+  },
   {
     name: 'Emerce Update AI Agents',
     organizer: 'Emerce',
