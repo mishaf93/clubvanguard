@@ -15,6 +15,8 @@ const CLOSED = PAST || FULL;
 const EARLY_BIRD = true;
 // Vrije plekken zolang de app nog geen aantal doorgeeft (14 dec: 5 aanmeldingen).
 const SPOTS_LEFT = 45;
+// Early bird tickets (€97) nog over van de 10 (14 dec: 1 extern verkocht; leden tellen niet mee).
+const EARLY_BIRD_LEFT = 9;
 // Code van de publieke deellink in de app (app.clubvanguard.com/e/<code>/).
 // Hiermee haalt de pagina live op hoeveel plekken er nog zijn.
 const APP_EVENT_CODE = '5RRA5T89';
@@ -28,12 +30,12 @@ const alertText = PAST
   : FULL
     ? 'Uitverkocht · de aanmelding is gesloten'
     : EARLY_BIRD
-      ? `Zaterdag 23 januari · nog ${SPOTS_LEFT} van de 50 plekken · de eerste 10 tickets voor €97`
+      ? `Zaterdag 23 januari · nog ${SPOTS_LEFT} van de 50 plekken · nog ${EARLY_BIRD_LEFT} early bird tickets voor €97`
       : `Zaterdag 23 januari · nog ${SPOTS_LEFT} van de 50 plekken · de vorige editie was uitverkocht`;
 
 const facts = [
   { value: '50', label: 'Ondernemers' },
-  { value: EARLY_BIRD ? '€97' : '€117', label: EARLY_BIRD ? 'Early bird, eerste 10 tickets' : 'Ticket' },
+  { value: EARLY_BIRD ? '€97' : '€117', label: EARLY_BIRD ? `Early bird, nog ${EARLY_BIRD_LEFT} tickets` : 'Ticket' },
   { value: '12:00', label: 'Start, tot 17:30' },
   { value: '18:00', label: 'Diner, optioneel' },
 ];
@@ -82,7 +84,7 @@ const practical = [
   { label: 'Locatie', value: 'Kasteel Woerden', icon: icons.pin },
   { label: 'Tijd', value: '12:00 tot 17:30', icon: icons.clock },
   { label: 'Capaciteit', value: '50 ondernemers', icon: icons.users },
-  { label: 'Early bird', value: 'Eerste 10 tickets voor €97', icon: icons.ticket },
+  { label: 'Early bird', value: `Nog ${EARLY_BIRD_LEFT} van de 10 tickets voor €97`, icon: icons.ticket },
   { label: 'Ticket', value: '€117. Voor leden inbegrepen', icon: icons.ticket },
   { label: 'Diner', value: '18:00 tot 21:00, optioneel. Maximaal 30 plekken', icon: icons.plate },
   { label: 'Meenemen', value: 'Niets, alles is geregeld', icon: icons.users },
@@ -292,7 +294,7 @@ const venuePhotos = [
           <p class="ev-tickets__label">Early bird</p>
           <p class="ev-tickets__price">€97</p>
           <p class="ev-tickets__text">
-            {EARLY_BIRD ? 'Voor de eerste 10 tickets. Daarna geldt de reguliere prijs.' : 'De 10 early bird tickets zijn weg.'}
+            {EARLY_BIRD ? `Nog ${EARLY_BIRD_LEFT} van de 10 tickets. Daarna geldt de reguliere prijs.` : 'De 10 early bird tickets zijn weg.'}
           </p>
         </article>
         <article class:list={['ev-tickets__card', !EARLY_BIRD && 'is-featured']}>
