@@ -22,7 +22,7 @@ const PAGES: Array<[path: string, priority: string]> = [
   ['/van-webshop-naar-retail/', '0.7'],
   ['/aanvragen/', '0.7'],
   ['/join/', '0.5'],
-  // ['/events/the-next-chapter/', '0.8'], // tijdelijk offline
+  ['/events/the-next-chapter/', '0.8'],
   ['/events/deep-dive-21-november/', '0.6'],
   ['/the-shift-event/', '0.4'],
   ['/contact/', '0.3'],

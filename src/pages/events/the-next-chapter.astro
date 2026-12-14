@@ -13,6 +13,8 @@ const FULL = false;
 const CLOSED = PAST || FULL;
 // Zet op false zodra de 10 early bird tickets weg zijn.
 const EARLY_BIRD = true;
+// Vrije plekken zolang de app nog geen aantal doorgeeft (14 dec: 5 aanmeldingen).
+const SPOTS_LEFT = 45;
 // Code van de publieke deellink in de app (app.clubvanguard.com/e/<code>/).
 // Hiermee haalt de pagina live op hoeveel plekken er nog zijn.
 const APP_EVENT_CODE = '5RRA5T89';
@@ -26,8 +28,8 @@ const alertText = PAST
   : FULL
     ? 'Uitverkocht · de aanmelding is gesloten'
     : EARLY_BIRD
-      ? 'Zaterdag 23 januari · 50 plekken · de eerste 10 tickets voor €97'
-      : 'Zaterdag 23 januari · 50 plekken · de vorige editie was uitverkocht';
+      ? `Zaterdag 23 januari · nog ${SPOTS_LEFT} van de 50 plekken · de eerste 10 tickets voor €97`
+      : `Zaterdag 23 januari · nog ${SPOTS_LEFT} van de 50 plekken · de vorige editie was uitverkocht`;
 
 const facts = [
   { value: '50', label: 'Ondernemers' },
@@ -130,7 +132,7 @@ const venuePhotos = [
       </div>
       {!CLOSED && (
         <p class="ev-hero__note">
-          <span {...live} data-live-some="Nog {n} van de 50 plekken vrij." data-live-full="Alle 50 plekken zijn bezet." hidden></span>
+          <span {...live} data-live-some="Nog {n} van de 50 plekken vrij." data-live-full="Alle 50 plekken zijn bezet.">Nog {SPOTS_LEFT} van de 50 plekken vrij.</span>
           De vorige editie was volledig uitverkocht. Wees er dit keer op tijd bij.
         </p>
       )}
@@ -279,7 +281,7 @@ const venuePhotos = [
   {!CLOSED && (
   <section class="ev-limit" id="tickets">
     <div class="container ev-limit__inner">
-      <p class="eyebrow">Tickets<span {...live} data-live-some=" · nog {n} {plekken} vrij" data-live-full=" · uitverkocht" hidden></span></p>
+      <p class="eyebrow">Tickets<span {...live} data-live-some=" · nog {n} {plekken} vrij" data-live-full=" · uitverkocht">{` · nog ${SPOTS_LEFT} plekken vrij`}</span></p>
       <h2 class="ev-limit__title">Vijftig plekken. De vorige keer waren ze allemaal weg.</h2>
       <p class="ev-limit__text">
         De vorige editie was volledig uitverkocht, dus wacht niet tot januari.
@@ -421,7 +423,7 @@ const venuePhotos = [
       </h2>
       <p class="ev-closing__meta">
         Kasteel Woerden · {PAST ? 'Afgelopen' : FULL ? 'Uitverkocht' : (
-          <span {...live} data-live-some="nog {n} van de 50 plekken" data-live-full="uitverkocht">50 plekken</span>
+          <span {...live} data-live-some="nog {n} van de 50 plekken" data-live-full="uitverkocht">nog {SPOTS_LEFT} van de 50 plekken</span>
         )}
       </p>
       <a href={ctaUrl} class="btn btn--solid" {...ctaTarget} {...live} data-live-full="Uitverkocht · zet je op de wachtlijst">{ctaLabel}</a>

@@ -64,9 +64,8 @@ export const agenda: AgendaItem[] = [
     date: '2027-01-23',
     time: '12:00',
     location: 'Kasteel Woerden',
-    // Pagina tijdelijk offline (11 dec). Terugzetten: regel hieronder aanzetten en
-    // src/pages/events/_the-next-chapter.astro hernoemen zonder underscore.
-    // detailUrl: '/events/the-next-chapter/',
+    detailUrl: '/events/the-next-chapter/',
+    spotsLeft: 45,
     appEventCode: '5RRA5T89',
     signupUrl: JAN_EVENT_SIGNUP_URL,
     image: 'kasteel-woerden.jpg',
