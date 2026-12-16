@@ -85,14 +85,115 @@ export interface ArchiveEvent {
   dateLabel: string;
   note: string;
   photo: string;
+  /** Slug van de terugblikpagina in terugblik.ts: /events/terugblik/<slug>/ */
+  slug?: string;
 }
 
 export const archiveEvents: ArchiveEvent[] = [
   {
-    title: 'Montfoort',
+    title: "Faro, Portugal",
+    dateLabel: 'Mei 2026',
+    note: "Trip. Een week bouwen met AI in een villa in de Algarve.",
+    photo: 'past-2026-05-faro.jpg',
+    slug: 'faro-2026',
+  },
+  {
+    title: "Landgoed Salentein, Nijkerk",
+    dateLabel: '28 maart 2026',
+    note: "Jamor de Jong over AI en leiderschap, daarna private dining.",
+    photo: 'past-2026-03-salentein.jpg',
+    slug: 'salentein-2026',
+  },
+  {
+    title: "LEEFFabriek, Arnhem",
+    dateLabel: '31 januari 2026',
+    note: "New Year's Meetup in een oude fabriek in natuurpark Meinerswijk.",
+    photo: 'past-2026-01-arnhem.jpg',
+    slug: 'leeffabriek-2026',
+  },
+  {
+    title: "The Anthony Hotel, Utrecht",
+    dateLabel: '22 november 2025',
+    note: "Winter Special in The Chapel, een oud klooster.",
+    photo: 'past-2025-11-utrecht.jpg',
+    slug: 'anthony-hotel-2025',
+  },
+  {
+    title: "LIEMES Food District, Utrecht",
+    dateLabel: '20 september 2025',
+    note: "Open netwerkborrel.",
+    photo: 'past-2025-09-liemes.jpg',
+    slug: 'liemes-2025',
+  },
+  {
+    title: "Catharijnekade, Utrecht",
+    dateLabel: '19 juli 2025',
+    note: "Open netwerkborrel.",
+    photo: 'past-2025-07-utrecht.jpg',
+    slug: 'utrecht-2025-07',
+  },
+  {
+    title: "Landgoed Flora Batava, Breukelen",
+    dateLabel: '29 maart 2025',
+    note: "Twee gastsprekers. Uitverkocht.",
+    photo: 'past-2025-03-flora-batava.jpg',
+    slug: 'flora-batava-2025',
+  },
+  {
+    title: "Club Seven, Utrecht",
+    dateLabel: '25 januari 2025',
+    note: "Workshopdag om het nieuwe jaar scherp te stellen.",
+    photo: 'past-2025-01-utrecht.jpg',
+    slug: 'utrecht-2025-01',
+  },
+  {
+    title: "De Landgoederij, Bunnik",
+    dateLabel: '23 november 2024',
+    note: "Gastspreker en interactieve workshop.",
+    photo: 'past-2024-11-bunnik.jpg',
+    slug: 'bunnik-2024',
+  },
+  {
+    title: 'Utrecht',
+    dateLabel: '2 augustus 2024',
+    note: 'Deep Dive Session.',
+    photo: 'past-2024-08-utrecht.jpg',
+    slug: 'utrecht-2024-08',
+  },
+  {
+    title: 'Alicante',
+    dateLabel: 'Mei 2024',
+    note: 'Trip. International Mastermind.',
+    photo: 'past-2024-05-alicante.jpg',
+    slug: 'alicante-2024',
+  },
+  {
+    title: 'Vught',
+    dateLabel: '13 april 2024',
+    note: '',
+    photo: 'past-2024-04-vught.jpg',
+    slug: 'vught-2024',
+  },
+  {
+    title: 'Breda',
+    dateLabel: 'December 2023',
+    note: '',
+    photo: 'past-2023-12-breda.jpg',
+    slug: 'breda-2023-12',
+  },
+  {
+    title: 'Breda',
+    dateLabel: '10 oktober 2023',
+    note: '',
+    photo: 'past-2023-10-breda.jpg',
+    slug: 'breda-2023-10',
+  },
+  {
+    title: 'Kasteel Montfoort',
     dateLabel: '11 mei 2023',
-    note: 'Het eerste Vanguard-event.',
+    note: 'Ons allereerste event.',
     photo: 'past-2023-05-montfoort.jpg',
+    slug: 'montfoort-2023',
   },
 ];
 

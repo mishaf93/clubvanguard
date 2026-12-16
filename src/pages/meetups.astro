@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { archiveEvents, eventCategories, pastEvents } from '../data/events.ts';
+import { terugblikken } from '../data/terugblik.ts';
 import { upcomingAgenda } from '../data/agenda';
 import Agenda from '../components/Agenda.astro';
 import SignupForm from '../components/SignupForm.astro';
@@ -72,8 +73,12 @@ const meetupBenefits = [
                   height="933"
                 />
                 <p class="archive__date">{ev.dateLabel}</p>
-                <p class="archive__name">{ev.title}</p>
-                <p class="archive__note">{ev.note}</p>
+                <p class="archive__name">
+                  {ev.slug && terugblikken[ev.slug] ? (
+                    <a href={`/events/terugblik/${ev.slug}/`} class="archive__link">{ev.title}</a>
+                  ) : ev.title}
+                </p>
+                {ev.note && <p class="archive__note">{ev.note}</p>}
               </li>
             ))}
           </ul>
@@ -258,6 +263,18 @@ const meetupBenefits = [
     font-size: var(--text-lg);
     color: var(--ink);
   }
+  .archive__item { position: relative; }
+  .archive__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Hele tegel klikbaar */
+  .archive__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .archive__item:has(.archive__link):hover .archive__name { color: var(--brass); }
   .archive__note {
     margin-top: 0.3rem;
     font-size: var(--text-sm);

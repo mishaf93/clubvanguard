@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { COMPANY } from '../data/company';
+import { terugblikken } from '../data/terugblik';
 
 /** Statische sitemap zonder extra dependency. Nieuwe publieke pagina hier toevoegen. */
 const PAGES: Array<[path: string, priority: string]> = [
@@ -28,6 +29,7 @@ const PAGES: Array<[path: string, priority: string]> = [
   ['/contact/', '0.3'],
   ['/algemene-voorwaarden/', '0.1'],
   ['/privacy/', '0.1'],
+  ...Object.keys(terugblikken).map((slug): [string, string] => [`/events/terugblik/${slug}/`, '0.5']),
 ];
 
 export const GET: APIRoute = () => {
