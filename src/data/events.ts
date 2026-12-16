@@ -107,7 +107,7 @@ export const archiveEvents: ArchiveEvent[] = [
   {
     title: "LEEFFabriek, Arnhem",
     dateLabel: '31 januari 2026',
-    note: "New Year's Meetup in een oude fabriek in natuurpark Meinerswijk.",
+    note: "New Year's Meetup in een oude steenfabriek aan het water.",
     photo: 'past-2026-01-arnhem.jpg',
     slug: 'leeffabriek-2026',
   },

@@ -594,49 +594,93 @@ const alle: Record<string, Terugblik> = {
   },
 
   'leeffabriek-2026': {
-    headline: "New Year's Meetup in een oude fabriek.",
-    intro: 'Op 31 januari 2026 openden we het jaar in De LEEFFabriek in Arnhem: een oude fabriek midden in natuurpark Meinerswijk.',
+    approved: true,
+    headline: "New Year's Meetup in een oude steenfabriek.",
+    intro: 'Op 31 januari 2026 openden we het jaar in De LEEFFabriek in Arnhem: een steenfabriek uit 1928, midden in natuurgebied Meinerswijk.',
     hero: 'leeffabriek-2026-a.jpg',
     blocks: [
       {
         type: 'duo',
         photos: [
-          { src: 'leeffabriek-2026-b.jpg', alt: 'Vier ondernemers aan een statafel voor de bakstenen bogen' },
-          { src: 'leeffabriek-2026-c.jpg', alt: 'Kennismaken in de gewelfde gang van de fabriek' },
+          { src: 'leeffabriek-2026-fabriek2.jpg', alt: 'De hoge hal met houten plafond en boogramen op het water' },
+          { src: 'leeffabriek-2026-sfeer1.jpg', alt: 'Ondernemers begroeten elkaar lachend onder het gewelf' },
         ],
       },
       {
         type: 'text',
-        heading: 'Weten wie er in de groep zit.',
+        heading: 'Eerst tien minuten lopen.',
         paragraphs: [
-          'Een club is zoveel waard als wat de leden van elkaar weten. Deze middag draaide daarom om één ding: begrijpen waar iedereen staat en wat je voor elkaar kunt betekenen.',
-          'Geen spreker. Eerst een ronde kennismaking en waarde-uitwisseling, daarna vrij netwerken en verdieping, en tot slot Vanguard Future: waar de club in 2026 naartoe gaat.',
+          'Je zet de auto neer en loopt het laatste stuk door de uiterwaarden, want Meinerswijk is autovrij. Met een beetje geluk kom je onderweg de wilde paarden tegen. En dan staat daar ineens die oude steenfabriek, met zijn schoorsteen en dat lange lage dak.',
+          'Hier werden vanaf 1928 bakstenen gebakken, tot de fabriek in 1982 dichtging. Daarna stond het gebouw tientallen jaren leeg. Het is jarenlang gerestaureerd en pas in 2025 weer opengegaan. Wij waren er nog geen jaar later.',
         ],
       },
       {
-        type: 'programme',
-        heading: 'Zo liep de middag.',
-        items: [
-          { time: '13:00', label: 'Inloop' },
-          { time: '13:30', label: 'Kennismaking en waarde-uitwisseling' },
-          { time: '15:00', label: 'Vrij netwerken en verdieping' },
-          { time: '16:45', label: 'Vanguard Future' },
-          { time: '17:00', label: 'Borrel' },
-          { time: '18:00', label: 'Driegangendiner, voor wie bleef' },
+        type: 'duo',
+        photos: [
+          { src: 'leeffabriek-2026-loc-lucht.jpg', alt: 'De steenfabriek met schoorsteen vanuit de lucht, tussen het water en het groen van Meinerswijk' },
+          { src: 'leeffabriek-2026-loc-gevel.jpg', alt: 'De gevel van de oude steenfabriek met houten spanten in de avondzon' },
         ],
       },
       {
         type: 'split',
-        photo: { src: 'leeffabriek-2026-d.jpg', alt: 'Tafel met drankjes en planken met kaas en vleeswaren' },
-        heading: 'De borrel.',
+        photo: { src: 'leeffabriek-2026-loc-binnenplaats1.jpg', alt: 'De binnenplaats van de LEEFFabriek met statafels tussen de oude ovens' },
+        heading: 'Tussen de oude ovens.',
         paragraphs: [
-          'Planken met kaas en charcuterie, drankjes op tafel en de hoge hal met het houten dak erboven.',
+          'Binnen loop je over de binnenplaats langs de oude ovens. De muren zijn van ruwe rode baksteen, op sommige plekken nog zwart van het vuur, en door het glazen dak valt het daglicht naar binnen.',
+          'Wij stonden die middag in de zaal met de boogramen, met de statafels voor het raam en uitzicht op het water.',
+        ],
+      },
+      {
+        type: 'split',
+        flip: true,
+        photo: { src: 'leeffabriek-2026-sessie3.jpg', alt: 'Ondernemers in gesprek met de boogramen op de achtergrond' },
+        heading: 'Inzoomen, uitzoomen, de diepte in.',
+        paragraphs: [
+          'Deze middag draaide niet om tools of trucs, maar om de ondernemer zelf. We gingen aan de slag met vragen. Eerst inzoomen: wat speelt er nu in je bedrijf? Dan uitzoomen: waar gaat het eigenlijk naartoe? En steeds een laag dieper. Wat werkt er, en wat werkt er niet?',
+          'Dat geeft heel andere gesprekken dan een rondje omzetcijfers. Je hoort van iemand waar hij echt mee zit, en je merkt dat jij daar vorig jaar zelf stond. Of andersom.',
+        ],
+      },
+      {
+        type: 'duo',
+        photos: [
+          { src: 'leeffabriek-2026-loc-binnenplaats2.jpg', alt: 'De binnenplaats met bakstenen pilaren en de trap naar boven' },
+          { src: 'leeffabriek-2026-loc-binnenplaats3.jpg', alt: 'Lange statafel op de binnenplaats onder het glazen dak' },
+        ],
+      },
+      {
+        type: 'text',
+        heading: 'Weten wie er naast je staat.',
+        paragraphs: [
+          'Daar was het ons om te doen aan het begin van het jaar: dat je weet wie er in de groep zit, waar iedereen staat en wat je voor elkaar kunt betekenen. Wie eerlijk vertelt wat er niet loopt, krijgt iets terug van iemand die er zelf doorheen is gegaan.',
+          'We sloten de middag af met Vanguard Future: waar de club in 2026 naartoe gaat.',
+        ],
+      },
+      {
+        type: 'split',
+        photo: { src: 'leeffabriek-2026-sessie1.jpg', alt: 'Vanguard-notitieboeken, pennen en boeken op tafel' },
+        heading: 'Voor iedereen een Vanguard-notitieboek.',
+        paragraphs: [
+          'Niemand ging met lege handen naar huis: iedereen kreeg een Club Vanguard-notitieboek en een pen mee. En voor de leden die erom hadden gevraagd lag $100M Money Models van Alex Hormozi klaar.',
         ],
       },
       {
         type: 'wide',
-        photo: { src: 'leeffabriek-2026-e.jpg', alt: 'De groep aan een lange tafel onder het bakstenen gewelf' },
-        caption: 'Het diner onder het bakstenen gewelf.',
+        photo: { src: 'leeffabriek-2026-fabriek1.jpg', alt: 'De groep aan statafels voor de boogramen met uitzicht op het water' },
+      },
+      {
+        type: 'duo',
+        photos: [
+          { src: 'leeffabriek-2026-loc-ovenruimte.jpg', alt: 'Het lange ovengewelf met de stookgaten, gedekt voor het diner' },
+          { src: 'leeffabriek-2026-sfeer2.jpg', alt: 'Diner bij kaarslicht onder het gewelf, met het boograam in de schemering' },
+        ],
+      },
+      {
+        type: 'text',
+        heading: 'Dineren in de oude oven.',
+        paragraphs: [
+          'Het diner was in de oven zelf. Toen het buiten donker werd, schoven we aan in het lange gewelf waar vroeger de stenen werden gebakken, met de stookgaten nog boven ons hoofd.',
+          'Kaarsen op tafel, drie gangen, en door het raam de lichtjes aan de overkant van het water.',
+        ],
       },
     ],
   },
