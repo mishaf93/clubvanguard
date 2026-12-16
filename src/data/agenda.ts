@@ -65,7 +65,7 @@ export const agenda: AgendaItem[] = [
     time: '12:00',
     location: 'Kasteel Woerden',
     detailUrl: '/events/the-next-chapter/',
-    spotsLeft: 44,
+    spotsLeft: 42,
     appEventCode: '5RRA5T89',
     signupUrl: JAN_EVENT_SIGNUP_URL,
     image: 'kasteel-woerden.jpg',
