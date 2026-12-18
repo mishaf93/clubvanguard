@@ -114,7 +114,7 @@ export const archiveEvents: ArchiveEvent[] = [
   {
     title: "The Anthony Hotel, Utrecht",
     dateLabel: '22 november 2025',
-    note: "Winter Special in The Chapel, een oud klooster.",
+    note: "Winter Special in een oud klooster: round tables en één focuspunt voor 2026.",
     photo: 'past-2025-11-utrecht.jpg',
     slug: 'anthony-hotel-2025',
   },

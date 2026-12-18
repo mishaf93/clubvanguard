@@ -90,42 +90,48 @@ const alle: Record<string, Terugblik> = {
   },
 
   'anthony-hotel-2025': {
+    approved: true,
     headline: 'Winter Special in een oud klooster.',
-    intro: 'Op 22 november 2025 sloten we het jaar af in The Chapel van The Anthony Hotel in Utrecht.',
+    intro: 'Op 22 november 2025 sloten we het jaar af in The Chapel van The Anthony Hotel in Utrecht. Een middag round tables over 2025, en voor iedereen één focuspunt voor 2026.',
     hero: 'anthony-2025-a.jpg',
     blocks: [
       {
         type: 'duo',
         photos: [
-          { src: 'anthony-2025-c.jpg', alt: 'Ondernemers in gesprek aan statafels in de kapel' },
-          { src: 'anthony-2025-b.jpg', alt: 'The Chapel in The Anthony Hotel, klaar voor de middag' },
+          { src: 'anthony-2025-zaal1.jpg', alt: 'De kapel met het houten balkon en de groep aan statafels' },
+          { src: 'anthony-2025-tafel1.jpg', alt: 'Ondernemers in gesprek aan de statafels, één legt iets uit met een pen in de hand' },
         ],
       },
       {
         type: 'text',
-        heading: 'Geen sprekers, wel drie vragen.',
+        heading: 'Twee uur aan de round tables.',
         paragraphs: [
-          'Dit keer geen gast op het podium. De middag was van de groep zelf, in de kapel van een oud klooster midden in Utrecht.',
-          'Alles draaide om drie vragen: wat was je grootste les van 2025, wat was je grootste win, en waar ligt je focus voor 2026, zakelijk en persoonlijk.',
-        ],
-      },
-      {
-        type: 'programme',
-        heading: 'Zo liep de middag.',
-        items: [
-          { time: '13:00', label: 'Inloop en netwerken' },
-          { time: '15:00', label: 'Groepsoefening rond de drie vragen' },
-          { time: '15:30', label: 'Slotwoord, met een verrassing' },
-          { time: '16:00', label: 'Netwerken tot de avond' },
-          { time: '18:00', label: 'Driegangendiner in het hotelrestaurant' },
+          'Geen spreker en geen slides. Van half twee tot half vier was de kapel van de groep zelf. Een paar statafels, aan elke tafel een handvol ondernemers, en twee vragen: wat werkte er dit jaar, en wat ga je anders doen?',
+          'Na elke ronde schoof iedereen door naar een andere tafel. Andere mensen, dezelfde vragen, en elke keer een antwoord waar je zelf iets aan had.',
         ],
       },
       {
         type: 'split',
-        photo: { src: 'anthony-2025-d.jpg', alt: 'De groepsoefening, gezien vanaf het balkon' },
-        heading: 'De groepsoefening.',
+        photo: { src: 'anthony-2025-bord1.jpg', alt: 'Een deelnemer plakt zijn focuskaart op het bord' },
+        heading: 'Eén focuspunt voor 2026.',
         paragraphs: [
-          'In kleine groepen langs dezelfde drie vragen, met de antwoorden op de flip-over. Wie een jaar lang vooral vooruit heeft gekeken, staat hier even stil bij wat er wél is gelukt.',
+          'Aan het eind schreef iedereen één focuspunt voor 2026 op een kaart en plakte die vooraan op het bord. Geen lijst met goede voornemens, maar het ene ding waar het komend jaar om draait.',
+          'Toen de middag voorbij was, hingen er zo’n dertig.',
+        ],
+      },
+      {
+        type: 'duo',
+        photos: [
+          { src: 'anthony-2025-tafel3.jpg', alt: 'Vier ondernemers in discussie rond een statafel' },
+          { src: 'anthony-2025-bord2.jpg', alt: 'Twee deelnemers bij het bord met de focuskaarten' },
+        ],
+      },
+      {
+        type: 'text',
+        heading: 'En wat willen jullie van de club?',
+        paragraphs: [
+          'We draaiden de vraag ook om: wat wil je in 2026 terugzien bij Vanguard? Daar kwam veel uit, en het is gelukt.',
+          'Het duidelijkste voorbeeld: uit deze middag kwam het idee voor een trip naar het buitenland. Een half jaar later zaten we met dertien ondernemers in een villa in Portugal.',
         ],
       },
       {
@@ -134,19 +140,21 @@ const alle: Record<string, Terugblik> = {
         photo: { src: 'anthony-2025-e.jpg', alt: 'Vanguard-notitieboeken en pennen op tafel' },
         heading: 'Voor iedereen een notitieboek.',
         paragraphs: [
-          'Op tafel lag voor iedereen een Vanguard-notitieboek klaar, om het focuspunt voor 2026 meteen op papier te zetten.',
+          'Op tafel lag voor iedereen een Vanguard-notitieboek klaar. Wat je aan de round tables ophaalde, nam je zo mee naar huis.',
         ],
       },
       {
-        type: 'wide',
-        photo: { src: 'anthony-2025-a.jpg', alt: 'De groep aan een lange tafel bij het diner in The Anthony Hotel' },
-        caption: 'Daarna met de groep aan tafel in het hotel.',
+        type: 'duo',
+        photos: [
+          { src: 'anthony-2025-diner1.jpg', alt: 'De groep lachend aan de lange tafel onder de bakstenen bogen' },
+          { src: 'anthony-2025-diner2.jpg', alt: 'De lange tafel in het restaurant van het hotel, gezien in de lengte' },
+        ],
       },
       {
         type: 'text',
-        heading: 'Wat eruit kwam.',
+        heading: 'Daarna aan tafel.',
         paragraphs: [
-          'We vroegen iedereen ook wat ze in 2026 van de club wilden. Daaruit kwam het idee voor een Vanguard-trip naar het buitenland. Een half jaar later zaten we in Faro.',
+          'Na de borrel schoven we aan in het restaurant van het hotel: één lange tafel onder de bakstenen bogen en een driegangendiner. De gesprekken van de middag gingen daar gewoon door.',
         ],
       },
     ],
