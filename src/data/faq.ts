@@ -221,8 +221,8 @@ export const nextChapterFaqs: FaqItem[] = [
   {
     question: 'Wie zijn de sprekers?',
     answer: [
-      'Brent Bakker is de eerste spreker. Hij coacht ondernemers en leiders op eerlijkheid, eigenaarschap en uitvoering.',
-      'Het kan zijn dat er nog sprekers bij komen. Dat lees je dan op deze pagina.',
+      'De eerste spreker is medeoprichter van een Nederlands merk dat in zo\'n 2.500 filialen ligt. Zijn naam maken we binnenkort bekend.',
+      'Brent Bakker is de tweede spreker. Hij coacht ondernemers en leiders op eerlijkheid, eigenaarschap en uitvoering.',
     ],
   },
   {

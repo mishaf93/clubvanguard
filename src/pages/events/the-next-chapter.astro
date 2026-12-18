@@ -65,8 +65,8 @@ const whyBlocks = [
 
 const programme = [
   { time: '12:00', title: 'Inloop', text: 'Ontvangst in het kasteel, koffie en de eerste gesprekken.', tag: 'Start' },
-  { time: 'Middag', title: 'De sessie', text: 'Het inhoudelijke deel van de dag, met Brent Bakker als eerste spreker. Je ervaart letterlijk waartoe je in staat bent.', tag: 'Brent Bakker' },
-  { time: 'Middag', title: 'Het gesprek', text: 'Een open ondernemersgesprek tussen Misha en onze tweede spreker, medeoprichter van een Nederlands merk dat in zo\'n 2.500 filialen ligt. Wat werkte, wat ging fout en wat zou hij nu anders doen.', tag: 'Tweede spreker' },
+  { time: 'Middag', title: 'Het gesprek', text: 'Een open ondernemersgesprek tussen Misha en onze eerste spreker, medeoprichter van een Nederlands merk dat in zo\'n 2.500 filialen ligt. Wat werkte, wat ging fout en wat zou hij nu anders doen.', tag: 'Eerste spreker' },
+  { time: 'Middag', title: 'De sessie', text: 'De sessie van Brent Bakker: Play for legacy. Je ervaart letterlijk waartoe je in staat bent.', tag: 'Brent Bakker' },
   { time: 'Middag', title: 'Networking', text: 'Ruim de tijd om door te praten over de sessies en de rest van de groep te spreken.', tag: 'Tot 17:30' },
   { time: '18:00', title: 'Diner', text: 'Voor wie wil: aansluitend samen aan tafel, gewoon op het kasteel. Maximaal 30 plekken, wie het eerst komt.', tag: 'Optioneel · tot 21:00' },
 ];
@@ -100,7 +100,7 @@ const venuePhotos = [
 ---
 <Landing
   title="23 januari · The Next Chapter op Kasteel Woerden | Club Vanguard"
-  description="Zaterdag 23 januari 2027 trappen we het jaar af op Kasteel Woerden. Vijftig top e-commerce ondernemers, Brent Bakker als eerste spreker en aansluitend een optioneel diner. De vorige editie was uitverkocht."
+  description="Zaterdag 23 januari 2027 trappen we het jaar af op Kasteel Woerden. Vijftig top e-commerce ondernemers, twee sprekers, onder wie Brent Bakker, en aansluitend een optioneel diner. De vorige editie was uitverkocht."
   ctaHref={ctaUrl}
   ctaLabel={CLOSED ? 'Volgende editie' : 'Claim je ticket'}
   alert={alertText}
@@ -125,8 +125,8 @@ const venuePhotos = [
       </h1>
       <p class="lead ev-hero__lead">
         Zaterdag 23 januari trappen we het jaar op een bijzondere manier af op
-        Kasteel Woerden. Vijftig top e-commerce ondernemers en een spreker die
-        de zaal op scherp zet. Wie erbij is, gaat 2027 anders in.
+        Kasteel Woerden. Vijftig top e-commerce ondernemers en twee sprekers die
+        de zaal op scherp zetten. Wie erbij is, gaat 2027 anders in.
         {FULL && !PAST ? ' Alle 50 plekken zijn bezet.' : ''}
       </p>
       <div class="ev-hero__actions">
@@ -200,14 +200,14 @@ const venuePhotos = [
     </div>
   </section>
 
-  <!-- ============ SPREKER ============ -->
+  <!-- ============ SPREKER 1: TEASER (tijdelijk, tot de naam bekend is) ============ -->
   <section class="section ev-guest" id="spreker">
     <div class="container ev-guest__grid">
       <figure class="ev-guest__figure">
         <div class="ev-speaker">
           <img
-            src="/images/brent-bakker-portret.jpg"
-            alt="Brent Bakker, zwart-wit portret"
+            src="/images/spreker-teaser.jpg"
+            alt="Vervaagd portret van de eerste spreker, naam volgt"
             class="ev-speaker__photo"
             width="1200"
             height="1500"
@@ -215,10 +215,36 @@ const venuePhotos = [
           />
           <div class="ev-speaker__label">
             <span class="ev-speaker__tag">Eerste spreker</span>
-            <span class="ev-speaker__name">Brent Bakker</span>
+            <span class="ev-speaker__name">Wordt onthuld</span>
           </div>
         </div>
       </figure>
+      <div>
+        <p class="eyebrow">Binnenkort bekend</p>
+        <h2 class="section-title section-title--lg">
+          Van online merk naar 2.500 filialen.
+        </h2>
+        <p class="ev-guest__text">
+          Onze eerste spreker is medeoprichter van een Nederlands merk dat in
+          2020 online begon en nu in zo'n 2.500 filialen ligt, van supermarkt
+          tot drogist. Een product dat je elke dag gebruikt, en misschien al in
+          je badkamer hebt staan.
+        </p>
+        <p class="ev-guest__text">
+          Een open ondernemersgesprek met Misha, waarin hij zijn lessen deelt:
+          wat werkte, wat ging fout en wat zou hij nu anders doen.
+        </p>
+        <p class="ev-guest__text">
+          Wie het is, maken we binnenkort bekend.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPREKER 2: BRENT ============ -->
+  <section class="section ev-guest ev-guest--second" id="spreker-brent">
+    <div class="container ev-guest__grid ev-guest__grid--flip">
+
       <div>
         <p class="eyebrow">De sessie</p>
         <h2 class="section-title section-title--lg">
@@ -239,36 +265,11 @@ const venuePhotos = [
           letterlijk waartoe je in staat bent.
         </p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ SPREKER 2: TEASER (tijdelijk, tot de naam bekend is) ============ -->
-  <section class="section ev-guest ev-guest--second" id="spreker-2">
-    <div class="container ev-guest__grid ev-guest__grid--flip">
-      <div>
-        <p class="eyebrow">Binnenkort bekend</p>
-        <h2 class="section-title section-title--lg">
-          Van online merk naar 2.500 filialen.
-        </h2>
-        <p class="ev-guest__text">
-          Onze tweede spreker is medeoprichter van een Nederlands merk dat in
-          2020 online begon en nu in zo'n 2.500 filialen ligt, van supermarkt
-          tot drogist. Een product dat je elke dag gebruikt, en misschien al in
-          je badkamer hebt staan.
-        </p>
-        <p class="ev-guest__text">
-          Een open ondernemersgesprek met Misha, waarin hij zijn lessen deelt:
-          wat werkte, wat ging fout en wat zou hij nu anders doen.
-        </p>
-        <p class="ev-guest__text">
-          Wie het is, maken we binnenkort bekend.
-        </p>
-      </div>
       <figure class="ev-guest__figure">
         <div class="ev-speaker">
           <img
-            src="/images/spreker-teaser.jpg"
-            alt="Vervaagd portret van de tweede spreker, naam volgt"
+            src="/images/brent-bakker-portret.jpg"
+            alt="Brent Bakker, zwart-wit portret"
             class="ev-speaker__photo"
             width="1200"
             height="1500"
@@ -276,7 +277,7 @@ const venuePhotos = [
           />
           <div class="ev-speaker__label">
             <span class="ev-speaker__tag">Tweede spreker</span>
-            <span class="ev-speaker__name">Wordt onthuld</span>
+            <span class="ev-speaker__name">Brent Bakker</span>
           </div>
         </div>
       </figure>
