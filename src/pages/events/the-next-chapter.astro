@@ -241,6 +241,47 @@ const venuePhotos = [
     </div>
   </section>
 
+  <!-- ============ SPREKER 2: TEASER (tijdelijk, tot de naam bekend is) ============ -->
+  <section class="section ev-guest ev-guest--second" id="spreker-2">
+    <div class="container ev-guest__grid ev-guest__grid--flip">
+      <div>
+        <p class="eyebrow">Binnenkort bekend</p>
+        <h2 class="section-title section-title--lg">
+          Van online merk naar 2.500 filialen.
+        </h2>
+        <p class="ev-guest__text">
+          Onze tweede spreker is medeoprichter van een Nederlands merk dat in
+          2020 online begon en nu in zo'n 2.500 filialen ligt, van supermarkt
+          tot drogist. Een product dat je elke dag gebruikt, en misschien al in
+          je badkamer hebt staan.
+        </p>
+        <p class="ev-guest__text">
+          Een open ondernemersgesprek met Misha, waarin hij zijn lessen deelt:
+          wat werkte, wat ging fout en wat zou hij nu anders doen.
+        </p>
+        <p class="ev-guest__text">
+          Wie het is, maken we binnenkort bekend.
+        </p>
+      </div>
+      <figure class="ev-guest__figure">
+        <div class="ev-speaker">
+          <img
+            src="/images/spreker-teaser.jpg"
+            alt="Vervaagd portret van de tweede spreker, naam volgt"
+            class="ev-speaker__photo"
+            width="1200"
+            height="1500"
+            loading="lazy"
+          />
+          <div class="ev-speaker__label">
+            <span class="ev-speaker__tag">Tweede spreker</span>
+            <span class="ev-speaker__name">Wordt onthuld</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <!-- ============ WAT HET DOET ============ -->
   <section class="section section--ivory ev-why">
     <div class="container">
@@ -583,6 +624,12 @@ const venuePhotos = [
     align-items: center;
   }
   .ev-guest__figure { margin: 0; }
+  .ev-guest--second { padding-top: 0; }
+  .ev-guest__grid--flip { grid-template-columns: 1fr minmax(260px, 420px); }
+  @media (max-width: 900px) {
+    .ev-guest__grid--flip { grid-template-columns: 1fr; }
+    .ev-guest__grid--flip .ev-guest__figure { order: -1; }
+  }
   .ev-guest__photo {
     aspect-ratio: 1 / 1;
     min-height: 0;
